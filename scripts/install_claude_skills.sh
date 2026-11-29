@@ -7,7 +7,8 @@ set -uo pipefail
 #
 # Upstream repos: anthropics/skills (multi-skill layout
 # <clone>/skills/<name>/), Master-cai/Research-Paper-Writing-Skills (one skill
-# in a named subdir), stephenturner/skill-deslop (SKILL.md at the clone root),
+# in a named subdir), stephenturner/skill-deslop and
+# AIScientists-Dev/academic-humanizer (SKILL.md at the clone root), and
 # mattpocock/skills and radarist/structured-analytic-skills (named subdirs).
 #
 # Mirrors install_claude_plugins.sh in spirit but does NOT touch MCP or the
@@ -33,6 +34,7 @@ Cache dir:   ~/.local/share/claude-skills/
 Symlink dir: ~/.claude/skills/
 Upstream:    anthropics/skills,
              Master-cai/Research-Paper-Writing-Skills, stephenturner/skill-deslop,
+             AIScientists-Dev/academic-humanizer,
              mattpocock/skills, radarist/structured-analytic-skills
 EOF
 }
@@ -72,8 +74,9 @@ ANTHROPIC_SKILLS_PYDEPS=(
 )
 
 # Single-skill repos. The first arg to link_skill_path is the directory that
-# holds SKILL.md — a named subdir for Research-Paper-Writing-Skills, the clone
-# root for skill-deslop. Both MIT.
+# holds SKILL.md: a named subdir for Research-Paper-Writing-Skills, the clone
+# root for skill-deslop and academic-humanizer. All three repositories are
+# MIT-licensed.
 RPW_REPO="https://github.com/Master-cai/Research-Paper-Writing-Skills.git"
 RPW_DIR="$CACHE_DIR/research-paper-writing-skills"
 RPW_SKILL_NAME="research-paper-writing"
@@ -83,6 +86,11 @@ DESLOP_REPO="https://github.com/stephenturner/skill-deslop.git"
 DESLOP_DIR="$CACHE_DIR/skill-deslop"
 DESLOP_SKILL_NAME="deslop"
 DESLOP_SKILL_SRC="$DESLOP_DIR"                    # SKILL.md at the repo root
+
+ACADEMIC_HUMANIZER_REPO="https://github.com/AIScientists-Dev/academic-humanizer.git"
+ACADEMIC_HUMANIZER_DIR="$CACHE_DIR/academic-humanizer"
+ACADEMIC_HUMANIZER_SKILL_NAME="academic-humanizer"
+ACADEMIC_HUMANIZER_SKILL_SRC="$ACADEMIC_HUMANIZER_DIR"   # SKILL.md at the repo root
 
 GRILLING_REPO="https://github.com/mattpocock/skills.git"
 GRILLING_DIR="$CACHE_DIR/mattpocock-skills"
@@ -102,6 +110,7 @@ kept_skill_names() {
     printf '%s\n' "${ANTHROPIC_SKILLS_MARKDOWN[@]}" \
                  "${ANTHROPIC_SKILLS_PYDEPS[@]}" \
                  "$RPW_SKILL_NAME" "$DESLOP_SKILL_NAME" \
+                 "$ACADEMIC_HUMANIZER_SKILL_NAME" \
                  "$GRILLING_SKILL_NAME" "$PREMORTEM_SKILL_NAME"
 }
 
@@ -261,6 +270,10 @@ main() {
     # --- stephenturner/skill-deslop (SKILL.md at the repo root) ---
     run_step "clone skill-deslop" clone_or_update "$DESLOP_REPO" "$DESLOP_DIR"
     run_step "link $DESLOP_SKILL_NAME" link_skill_path "$DESLOP_SKILL_SRC" "$DESLOP_SKILL_NAME"
+
+    # --- AIScientists-Dev/academic-humanizer (SKILL.md at the repo root) ---
+    run_step "clone academic-humanizer" clone_or_update "$ACADEMIC_HUMANIZER_REPO" "$ACADEMIC_HUMANIZER_DIR"
+    run_step "link $ACADEMIC_HUMANIZER_SKILL_NAME" link_skill_path "$ACADEMIC_HUMANIZER_SKILL_SRC" "$ACADEMIC_HUMANIZER_SKILL_NAME"
 
     # --- mattpocock/skills (engine for the bundled grill-me entry point) ---
     run_step "clone mattpocock-skills" clone_or_update "$GRILLING_REPO" "$GRILLING_DIR"

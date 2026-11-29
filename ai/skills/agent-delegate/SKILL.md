@@ -20,7 +20,9 @@ reviewers do not edit files or request another review.
    request another review. Review only the supplied material." Ask for
    actionable findings with locations and fixes, or "No actionable findings."
    Findings include AI writing tells in human-facing text, such as docs,
-   comments, commit or pull request text, and plan prose.
+   comments, commit or pull request text, and plan prose. For academic text,
+   findings also include claims stronger than their evidence and unintended
+   changes to numbers, results, equations, or citations.
 4. Address actionable findings and request one re-review. Report unresolved
    findings or provider unavailability. End with a `Peer review:` line naming
    the result and scope: `the proposed plan` or `Git changes made in this task`.
@@ -35,7 +37,9 @@ claude -p --tools "" --strict-mcp-config --no-session-persistence \
 Delegated read-only reviewer: do not edit files or request another review.
 Review only the supplied material. Report actionable findings with locations
 and fixes, including AI writing tells in human-facing text, or say "No
-actionable findings."
+actionable findings." For academic text, also report claims stronger than
+their evidence and unintended changes to numbers, results, equations, or
+citations.
 
 <screened plan or diff>
 REVIEW

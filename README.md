@@ -108,8 +108,10 @@ HOME="$(mktemp -d)" ./install.sh --dry-run
 Claude and Codex share optional specialist skills and required cross-review.
 Both must unslop text written for people: a short checklist applies to all of
 it, and substantial prose also gets a final `deslop` pass (the checklist alone,
-reported as such, when that skill is missing). Superpowers and the always-on
-reply style skill are removed from the default setup. Reinstalling
+reported as such, when that skill is missing). Academic text such as papers,
+proposals, and research reports gets an `academic-humanizer` pass before
+`deslop`. Superpowers and the always-on reply style skill are removed from the
+default setup. Reinstalling
 or running skill sync cleans up owned legacy links while preserving real user
 skill directories. See
 [AI skills](docs/ai-skills.md#retired-default-workflows) for manual opt-in.
@@ -260,5 +262,5 @@ Comprehensive lookup tables for every keybinding, alias, option, and setting:
 | [docs/misc-configs.md](docs/misc-configs.md) | Readline settings, dircolors |
 | [docs/ai-tools.md](docs/ai-tools.md) | Claude Code settings, Codex config, MCP servers |
 | [docs/google-drive.md](docs/google-drive.md) | rclone installation, Google Drive OAuth, deploy behavior |
-| [docs/ai-skills.md](docs/ai-skills.md) | Claude Code skills under `ai/skills/` (HPC, CUDA, MPI, LaTeX, paper review, …), upstream skills (paper writing, deslop), Claude ↔ Codex skill sync |
+| [docs/ai-skills.md](docs/ai-skills.md) | Claude Code skills under `ai/skills/` (HPC, CUDA, MPI, LaTeX, paper review, …), upstream skills (paper writing, deslop, academic-humanizer), Claude and Codex skill sync |
 | [docs/chpc-allocs.md](docs/chpc-allocs.md) | `chpc-allocs` SLURM allocations & wait predictions |

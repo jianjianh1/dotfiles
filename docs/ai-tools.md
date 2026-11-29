@@ -21,8 +21,13 @@ A short checklist covers filler openers and closings, stock vocabulary,
 formulaic sentence shapes, bold-first bullets, emoji, and Unicode arrows,
 and it bans em dashes. Substantial prose (several paragraphs or more) also
 gets a final pass through the upstream `deslop` skill. When that skill is
-missing, the agent applies the checklist and says so. An explicit user
-request overrides these rules.
+missing, the agent applies the checklist and says so. Academic text (papers,
+abstracts, theses, rebuttals, grant proposals, and research reports) gets the
+upstream `academic-humanizer` pass first, from one paragraph up. In the
+`deslop` pass that follows, the agent keeps the hedging, numbers, results,
+equations, citations, and proposal vision statements that
+`academic-humanizer` preserved. An explicit user request overrides these
+rules.
 
 `install.sh` links the guide to `~/.claude/rules/writing.md`, which Claude
 loads for every project without replacing an existing `~/.claude/CLAUDE.md`.
@@ -41,8 +46,10 @@ for compatibility with installed hosts.
 The shared guidance asks Claude and Codex to review each other's completed
 implementation plans and Git edits before presenting the result. Reviewers
 also report AI writing tells in human-facing text, such as docs, comments,
-and commit or plan prose. The author starts the review through the existing
-delegation tools at that milestone.
+and commit or plan prose. For academic text, they also report claims stronger
+than their evidence and unintended changes to numbers, results, equations,
+or citations. The author starts the review through the existing delegation
+tools at that milestone.
 No prompt-submission, plan-approval, or stop hook runs cross-review. This is a
 best-effort instruction rather than an enforced gate.
 

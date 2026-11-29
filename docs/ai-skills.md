@@ -86,6 +86,14 @@ use `premortem-analysis` below.
 | [`paper-review`](../ai/skills/paper-review/SKILL.md) | drafting reviewer comments, scoring rubrics, critiquing a draft, reproducibility checks |
 | [`technical-writing`](../ai/skills/technical-writing/SKILL.md) | READMEs, docs, paper sections, blog posts, markdown style, active voice, AI-tell removal |
 
+When either agent drafts or revises academic text (a paper, abstract, thesis,
+rebuttal, grant proposal, or research report), the shared guidance has it run
+the upstream [`academic-humanizer`](#from-aiscientists-devacademic-humanizer)
+skill and then `deslop`. These skills link to it at the point of use:
+`latex-paper` and `technical-writing` list it as a final pass,
+`paper-review` uses its claim-evidence checks as review criteria, and
+`research-project` runs both passes on `report.md`.
+
 ### Agent orchestration
 
 | Skill | Triggers on |
@@ -95,8 +103,9 @@ use `premortem-analysis` below.
 Skills are optional task references. The agent may select them when useful,
 and explicit `/skill` (Claude) or `$skill` (Codex) invocation remains available.
 The shared policy requires two general workflows: cross-review and an unslop
-pass on human-facing text that runs `deslop` on substantial prose. When that
-skill is missing, agents apply the guidance checklist and say so. Specialist
+pass on human-facing text that runs `deslop` on substantial prose, with
+`academic-humanizer` before it on academic text. When a skill is missing,
+agents say so; without `deslop` they apply the guidance checklist. Specialist
 advice does not impose extra approvals or a development process by itself.
 
 ## How skills are discovered
@@ -126,7 +135,7 @@ Use the existing skills as templates — particularly [`slurm-job`](../ai/skills
 
 ## Upstream skills (cloned at install time)
 
-In addition to the in-tree skills under `ai/skills/`, [`scripts/install_claude_skills.sh`](../scripts/install_claude_skills.sh) clones five upstream skill repos to `~/.local/share/claude-skills/` and symlinks a curated set into `~/.claude/skills/` alongside the custom ones. They appear under their natural names, such as `/deslop` and `/pdf`.
+In addition to the in-tree skills under `ai/skills/`, [`scripts/install_claude_skills.sh`](../scripts/install_claude_skills.sh) clones six upstream skill repos to `~/.local/share/claude-skills/` and symlinks a curated set into `~/.claude/skills/` alongside the custom ones. They appear under their natural names, such as `/deslop` and `/pdf`.
 
 The cache and symlinks are refreshed on every `./install.sh` run; pass `--force` to re-clone from upstream.
 
@@ -167,6 +176,18 @@ One skill, MIT licensed, synthesizing [hardikpandya/stop-slop](https://github.co
 |---|---|
 | `deslop` | Final editing pass that strips AI-writing tells from a draft: filler openers, formulaic contrasts, vague declaratives, "delve" / "quietly" / invented labels, bold-bullet formatting, plus a 5-dimension score (revise below 35/50). Tuned for scientific prose: passive voice is allowed in methods, domain terms are not slop, "we" for own work. The shared guidance requires it as the final pass on substantial prose, and `technical-writing` follows its em-dash ban. |
 
+### From [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer)
+
+One skill, MIT licensed, building on [blader/humanizer](https://github.com/blader/humanizer). Like `deslop`, its `SKILL.md` sits at the clone root, so the symlink target is the clone directory.
+
+| Skill | What it covers |
+|---|---|
+| `academic-humanizer` | Audit-then-rewrite editing pass for papers, theses, rebuttals, research reports, and NSF/NIH proposals. It removes general and academic AI tells (over-claiming verbs, significance hype, citation dumping, clause-stacked sentences) and keeps evidence-tied hedging, passive voice, and "we". It matches each claim to its evidence and can match an author's prior papers or a venue's register. A proposal mode keeps vision language where feasibility backs it. It never changes a number, result, equation, or citation, and it returns a change report. The shared guidance runs it before `deslop` on academic text. |
+
+Ask `/academic-humanizer` in Claude Code or `$academic-humanizer` in Codex,
+then paste a section or name a file such as `main.tex`. To match your voice,
+also name a prior paper and the target venue.
+
 ### From [mattpocock/skills](https://github.com/mattpocock/skills)
 
 One MIT-licensed skill supplies the decision-tree interview behind the
@@ -198,7 +219,7 @@ are still unclear.
 - **Prune**: owned Superpowers and `reply-style` links are removed even when healthy. Other broken links are removed only under managed roots. Real user skill directories and foreign links survive. All retired links are classified before removal so chains work in either root order; cycles and chains exceeding 40 hops are preserved and reported.
 - `--dry-run` prints the planned links without creating anything. `uninstall.sh` removes the `~/.agents/skills/*` links and the Codex-sourced links in `~/.claude/skills/` (root sweep via `unlink_config`), leaving real directories untouched.
 
-Check the result with `ls -l ~/.agents/skills/`; in Codex, type `$` to see the merged list, or `$deslop` to invoke one explicitly.
+Check the result with `ls -l ~/.agents/skills/`; in Codex, type `$` to see the merged list, or `$deslop` or `$academic-humanizer` to invoke one explicitly.
 
 ## Related plugin and MCP (installed by `scripts/install_claude_plugins.sh`)
 

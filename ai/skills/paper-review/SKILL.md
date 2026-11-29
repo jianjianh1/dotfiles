@@ -114,6 +114,8 @@ real defects, not "I knew what I meant" defects. Then:
 2. For each, either fix the paper or write a rebuttal sentence.
 3. The ones you can't fix and can't defend are your honest weaknesses;
    surface them in the limitations section, don't bury them.
+4. Before resubmitting, run the academic writing passes from the shared
+   guidance: [[academic-humanizer]], then [[deslop]].
 
 ## What good reviewer comments look like
 
@@ -134,3 +136,6 @@ authors, and **scoped to the actual concern**.
 - [[technical-writing]] for prose-level critique
 - [[research-paper-writing]] when turning review findings into a rewrite of
   a section's structure or claim–evidence mapping
+- [[academic-humanizer]] for its over-claim and claim-evidence checks
+  (Layers 2 and 4). When reviewing someone else's paper, use them as review
+  criteria: quote the passage and suggest a fix rather than rewriting it.

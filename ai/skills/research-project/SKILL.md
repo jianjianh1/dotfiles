@@ -75,7 +75,8 @@ figures, and logs. Lead with the answer, then describe prior work, methods,
 all relevant results, uncertainty, limitations, compute used, and exact
 reproduction commands. Link each literature claim to a checked source and
 each empirical claim to a run or figure. Audit the report against the recorded
-evidence before presenting it. If the run ends early, deliver a clearly
-labeled partial report and the next reproducible step. Use [[latex-paper]]
-only when the user requests a paper; do not publish or upload the work unless
-asked.
+evidence before presenting it. Then run the academic writing passes from the
+shared guidance: [[academic-humanizer]], then [[deslop]]. If the run ends
+early, deliver a clearly labeled partial report and the next reproducible
+step. Use [[latex-paper]] only when the user requests a paper; do not publish
+or upload the work unless asked.

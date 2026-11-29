@@ -37,6 +37,22 @@ sent elsewhere, such as docs, READMEs, pull request descriptions, reports,
 proposals, and paper text. If that skill is not installed, apply this
 checklist and say the skill was unavailable.
 
+For academic text, run the `academic-humanizer` skill first, then `deslop`.
+Academic text means papers and their sections, abstracts, theses, rebuttals
+and reviewer responses, grant and fellowship proposals such as NSF or NIH, and
+research reports with empirical claims, such as a `research-project` report.
+Use both passes when you draft or revise a paragraph or more of academic text
+the user will submit or save, including drafts you return in chat. Discussing
+an academic topic does not trigger them.
+
+In the `deslop` pass, keep what `academic-humanizer` preserved: evidence-tied
+hedging, passive voice where the actor does not matter, every number, result,
+equation, and citation, and a proposal's vision statements. When you edit the
+user's existing text, include the skill's change report and confirm that no
+number, result, equation, or citation changed. If `academic-humanizer` is not
+installed, say so and run `deslop` alone. If `deslop` is not installed, apply
+this checklist in its place and say so.
+
 # Peer review of plans and changes
 
 Before presenting a completed implementation plan or finishing Git edits you made in this task, request a read-only review from the other provider using the `agent-delegate` skill: Claude reviews Codex's work, and Codex reviews Claude's. Skip this step when there is no completed plan or authored Git edit, when outside a Git repository for edit review, or when you are the delegated reviewer. A delegated reviewer must not edit files or request another review. In formal plan mode, Claude submits the reviewed plan with `ExitPlanMode`, and Codex ends with a standalone `<proposed_plan>` block.

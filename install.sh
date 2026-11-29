@@ -2145,10 +2145,9 @@ link_generated_configs() {
     link_zsh_configs || return 1
 }
 
-# Run scripts/install_claude_skills.sh to clone upstream skill repos
-# (anthropics/skills, Master-cai/Research-Paper-Writing-Skills,
-# stephenturner/skill-deslop) into ~/.local/share/claude-skills/ and symlink
-# the curated set into ~/.claude/skills/. Forwards --force and --dry-run so a
+# Run scripts/install_claude_skills.sh to clone the upstream skill repos it
+# lists into ~/.local/share/claude-skills/ and symlink the curated set into
+# ~/.claude/skills/. Forwards --force and --dry-run so a
 # top-level `./install.sh --force` re-clones upstream too.
 install_external_claude_skills() {
     local args=()

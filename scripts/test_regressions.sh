@@ -1445,6 +1445,7 @@ test_install_claude_skills_dry_run() (
     for step in "clone anthropic-skills" \
                 "clone research-paper-writing-skills" "link research-paper-writing" \
                 "clone skill-deslop" "link deslop" \
+                "clone academic-humanizer" "link academic-humanizer" \
                 "clone mattpocock-skills" "link grilling" \
                 "clone structured-analytic-skills" "link premortem-analysis"; do
         printf '%s\n' "$output" | grep -qF "Would run: $step" ||
@@ -1725,6 +1726,8 @@ test_optional_skill_guidance() (
     grep -q '^# Peer review of plans and changes' "$guidance" || fail "cross-review missing"
     grep -q '^# Unslop human-facing writing' "$guidance" || fail "unslop rule missing"
     grep -Fq 'run the `deslop` skill as a final pass' "$guidance" || fail "deslop pass not required"
+    grep -Fq 'run the `academic-humanizer` skill first, then `deslop`' "$guidance" ||
+        fail "academic-humanizer pass not routed"
     ! grep -Fq "$em_dash" "$guidance" || fail "shared guidance uses an em dash"
     ! grep -Fq 'Em-dash** with no surrounding spaces' "$technical" ||
         fail "technical-writing still allows em dashes"

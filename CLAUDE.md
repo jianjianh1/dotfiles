@@ -76,9 +76,12 @@ Shared helpers (`run_step`, `retry`, `backup_and_link`, `backup_and_copy`) live 
                            Codex's user-skill dir, kept in sync by
                            scripts/sync_agent_skills.sh; removable via uninstall.sh)
 ~/.local/share/claude-skills/   (clone cache for anthropics/skills,
-                                 Master-cai/Research-Paper-Writing-Skills, and
-                                 stephenturner/skill-deslop; refreshed on install
-                                 --force; removable via uninstall.sh)
+                                 Master-cai/Research-Paper-Writing-Skills,
+                                 stephenturner/skill-deslop,
+                                 AIScientists-Dev/academic-humanizer,
+                                 mattpocock/skills, and
+                                 radarist/structured-analytic-skills; refreshed
+                                 on install --force; removable via uninstall.sh)
 ```
 
 **Skills vs. settings**: `ai/claude_settings.json` and `ai/codex_config.toml`
@@ -102,9 +105,11 @@ serve` exposes Claude Code's tools, not the model.
 Skills are optional task references; select them when useful. The shared
 `ai/writing-guidance.md` contains the optional-skills policy, an unslop rule
 for all human-facing text (a short checklist that bans em dashes, plus the
-upstream `deslop` skill as a final pass on substantial prose), and required
-cross-review. Superpowers and `reply-style` are excluded from the default
-setup. Installer, sync, and uninstall share cleanup for owned legacy links;
+upstream `deslop` skill as a final pass on substantial prose, preceded by
+the upstream `academic-humanizer` skill on academic text such as papers,
+proposals, and research reports), and required cross-review. Superpowers
+and `reply-style` are excluded from the default setup. Installer, sync, and
+uninstall share cleanup for owned legacy links;
 real user skill directories and foreign links survive.
 
 Bash and zsh have **parallel rc files** under `shell/` (`bashrc_exports`/`bashrc_aliases` ↔ `zshrc_exports`/`zshrc_aliases`). Keep behavior in sync when editing either side — the aliases are nearly identical, the exports diverge on prompt, hooks (`PROMPT_COMMAND` ↔ `precmd`), shell options (`shopt` ↔ `setopt`), and tool init flags (`init bash` ↔ `init zsh`). The generated `bashrc_compat` file is POSIX-clean and sourced unchanged by both shells. Zsh wiring runs on macOS unconditionally (default login shell) and on Linux hosts only when `zsh` is installed.

@@ -293,6 +293,9 @@ meets code.
 - [[deslop]]: the full catalog behind the shared unslop rule, and the final
   pass on substantial prose; broader than the inline list in "Removing
   AI-tells" above
+- [[academic-humanizer]]: the first final pass on academic text (papers,
+  theses, rebuttals, grant proposals, research reports); adds claim-evidence
+  checks and an NSF/NIH proposal mode, and [[deslop]] runs after it
 - [[research-paper-writing]]: section-by-section structure for ML/CV/NLP
   papers (abstract, intro, related work, method, experiments), claim–evidence
   alignment, pre-submission self-review; pairs with [[latex-paper]]
