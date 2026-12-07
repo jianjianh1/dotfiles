@@ -1,0 +1,112 @@
+{
+ "area": "Differential privacy applied to remote profiling of deployed software",
+ "placeholders": {},
+ "citations": {
+  "c1": "Dwork 2006, foundational work on differential privacy",
+  "c2": "Dwork et al. 2006, foundational work on differential privacy",
+  "c3": "Dwork and Roth 2014, cited as part of the theoretical literature on differential privacy",
+  "c4": "SIGACT/EATCS 2017, cited as part of the theoretical literature on differential privacy",
+  "c5": "Erlingsson et al. 2014, industrial deployment of differentially-private analysis at Google",
+  "c6": "Apple 2017, industrial deployment of differentially-private analysis at Apple",
+  "c7": "Uber 2017, industrial deployment of differentially-private analysis at Uber",
+  "c8": "Dajan et al. 2017, use of differential privacy at the U.S. Census Bureau",
+  "c9": "Zhang et al. 2020a, closest prior work on privacy-preserving software profiling, which protects privacy per individual run-time event"
+ },
+ "facts": [
+  {
+   "text": "The prior work provides privacy at the granularity of individual run-time events.",
+   "source": "P2"
+  },
+  {
+   "text": "Differentially-private analyses have also been adopted by government agencies, including the U.S. Census Bureau [c8].",
+   "source": "P1"
+  },
+  {
+   "text": "Differentially-private analyses have moved into industrial use at companies including Google [c5], Apple [c6], and Uber [c7].",
+   "source": "P1"
+  },
+  {
+   "text": "The method reports user-level frequency data after perturbing it with random noise sampled from the Laplace distribution.",
+   "source": "P2"
+  },
+  {
+   "text": "The method attains that guarantee via a mechanism distinct from the one used in the prior work.",
+   "source": "P2"
+  },
+  {
+   "text": "This accuracy improvement comes with no substantial loss of privacy protection.",
+   "source": "P2"
+  },
+  {
+   "text": "Some recent work has attempted to bring privacy preservation to software profiling.",
+   "source": "P2"
+  },
+  {
+   "text": "Differential privacy [c1][c2] has become a prominent theoretical framework for collecting and analyzing data while preserving privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "Differential privacy enables useful statistics about a population to be gathered without disclosing excessive (\"too much\") information about any single individual in it.",
+   "source": "P1"
+  },
+  {
+   "text": "In software profiling, differential privacy makes it possible to gather and analyze profiling data from a large number of users of deployed software while protecting their privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "This kind of solution is attractive to many government agencies responsible for enforcing consumer protections.",
+   "source": "P1"
+  },
+  {
+   "text": "The authors claim this finding carries major consequences for designing any infrastructure that remotely profiles deployed software under differential privacy.",
+   "source": "P2"
+  },
+  {
+   "text": "According to the authors, this restrictive view yields a solution whose population-wide statistics have artificially low precision.",
+   "source": "P2"
+  },
+  {
+   "text": "The authors contend that Zhang et al. [c9] adopt an overly restrictive view of the privacy protections required for a broad class of profiling analyses.",
+   "source": "P2"
+  },
+  {
+   "text": "Experimental evaluation demonstrates that profiling results can be made significantly more accurate.",
+   "source": "P2"
+  },
+  {
+   "text": "The most closely related prior work is by Zhang et al. [c9].",
+   "source": "P2"
+  },
+  {
+   "text": "The paper's first contribution, built on this observation, is a method that defines an alternative differential privacy guarantee for profiling data.",
+   "source": "P2"
+  },
+  {
+   "text": "The authors observe that defining privacy protections over frequency vectors, which aggregate results from all events, is sufficient.",
+   "source": "P2"
+  },
+  {
+   "text": "Extensive theoretical results on differential privacy exist [c3][c4].",
+   "source": "P1"
+  }
+ ],
+ "task": "test-08",
+ "paper": "W3109067409",
+ "kind": "intro_opening",
+ "unit_hash": "4978452b03cb7330",
+ "target_words": 320,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": [
+    "copies passage wording: notion of differential privacy protection for profiling information"
+   ]
+  },
+  {
+   "attempt": 2,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

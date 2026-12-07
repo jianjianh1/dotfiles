@@ -1,0 +1,78 @@
+{
+ "area": "Systems for distributed graph neural network (GNN) computation and sparse/dense matrix kernels",
+ "placeholders": {},
+ "citations": {
+  "c1": "Work introducing or describing Graph Neural Networks",
+  "c2": "A group of nine prior works (references [2]–[10]) on distributed implementations of GNNs",
+  "c3": "The work introducing Graph Convolution Networks (GCN)",
+  "c4": "The work introducing GraphSAGE",
+  "c5": "The work introducing Graph Attention Networks (GAT)"
+ },
+ "facts": [
+  {
+   "text": "Graph Neural Networks [c1] have become a prominent ML approach for exploiting the information a graph carries.",
+   "source": "P1"
+  },
+  {
+   "text": "Because of this growth in graph size, there is substantial interest in building distributed GNN implementations [c2].",
+   "source": "P1"
+  },
+  {
+   "text": "Following that aggregation, a neural network layer with learnable parameters is applied to the aggregation output.",
+   "source": "P2"
+  },
+  {
+   "text": "These algorithms share a computational structure in which each GNN layer aggregates neighbor information by exploiting the graph structure.",
+   "source": "P2"
+  },
+  {
+   "text": "Aggregation can be realized efficiently as an SpMM operation.",
+   "source": "P2"
+  },
+  {
+   "text": "The graphs that GNNs handle keep getting larger.",
+   "source": "P1"
+  },
+  {
+   "text": "GNN research has grown explosively during the past decade.",
+   "source": "P1"
+  },
+  {
+   "text": "These relationships frequently convey transitive information about a node, obtained by looking at what its neighbors hold.",
+   "source": "P1"
+  },
+  {
+   "text": "Graphs hold structural information connecting entities (nodes) via relationships (edges).",
+   "source": "P1"
+  },
+  {
+   "text": "Example given: a node tends to share traits with the nodes adjacent to it in the graph.",
+   "source": "P1"
+  },
+  {
+   "text": "The neural step can be realized as a GEMM, meaning a dense matrix-matrix multiplication.",
+   "source": "P2"
+  },
+  {
+   "text": "SpMM denotes Sparse-Dense Matrix Multiplication: one operand matrix is sparse while the second is dense.",
+   "source": "P2"
+  },
+  {
+   "text": "Examples of GNN algorithms include Graph Convolution Networks (GCN) [c3], GraphSAGE [c4], and Graph Attention Networks (GAT) [c5], among many others.",
+   "source": "P2"
+  }
+ ],
+ "task": "dev-07",
+ "paper": "W4384705369",
+ "kind": "intro_opening",
+ "unit_hash": "f7b63f739144b117",
+ "target_words": 180,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

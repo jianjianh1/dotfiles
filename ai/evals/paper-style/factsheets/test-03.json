@@ -1,0 +1,97 @@
+{
+ "area": "Differential privacy for profiling and analytics of deployed software (mobile apps)",
+ "placeholders": {},
+ "citations": {
+  "c1": "Zhang et al. [2020a]: prior work whose design targets privacy protection of individual events",
+  "c2": "Google 2020b: Google Firebase Analytics, a software analytics framework",
+  "c3": "Facebook 2020: Facebook Analytics, a software analytics framework",
+  "c4": "Exodus Privacy 2020: source on how widely tracking frameworks are used in mobile apps"
+ },
+ "facts": [
+  {
+   "text": "Averaged over all apps, the Laplace mechanism's error was 5.9× smaller than the randomized-response error at 𝜏 = 102.",
+   "source": "P1"
+  },
+  {
+   "text": "Because of this heavier randomization, accuracy drops for both randomizers as 𝜏 grows; the authors describe this as expected.",
+   "source": "P1"
+  },
+  {
+   "text": "In the experiments, randomization using the Laplace mechanism beat the randomized-response-based randomizer in every case tested.",
+   "source": "P1"
+  },
+  {
+   "text": "The finding raises questions about whether popular software analytics frameworks should be redesigned, for example Google Firebase Analytics [c2] and Facebook Analytics [c3].",
+   "source": "P2"
+  },
+  {
+   "text": "The authors state that this finding matters for profiling frameworks targeting deployed software.",
+   "source": "P2"
+  },
+  {
+   "text": "Section 4.4 includes a code example that shows this event-level logging.",
+   "source": "P2"
+  },
+  {
+   "text": "Averaged over all apps, the Laplace mechanism's error was 39.8× smaller than the error of randomized-response-based randomization at 𝜏 = 100.",
+   "source": "P1"
+  },
+  {
+   "text": "Protecting each individual event is the approach taken by Zhang et al. [c1].",
+   "source": "P2"
+  },
+  {
+   "text": "The authors conclude that a design that provides privacy over frequency vectors using the Laplace mechanism gives substantial accuracy gains over a design that protects each individual event.",
+   "source": "P2"
+  },
+  {
+   "text": "These tracking frameworks appear in many thousands of mobile apps that are popular [c4].",
+   "source": "P2"
+  },
+  {
+   "text": "The authors suggest the framework could offer such protections as an optional feature.",
+   "source": "P2"
+  },
+  {
+   "text": "Averaged over all apps, the Laplace mechanism's error was 16.6× smaller than the randomized-response error at 𝜏 = 101.",
+   "source": "P1"
+  },
+  {
+   "text": "The Laplace mechanism's advantage was most pronounced when 𝜏 was small.",
+   "source": "P1"
+  },
+  {
+   "text": "These analytics frameworks currently provide logging at individual-event granularity.",
+   "source": "P2"
+  },
+  {
+   "text": "Given this wide adoption, the authors consider the topic a worthwhile area for future study.",
+   "source": "P2"
+  },
+  {
+   "text": "The authors suggest it may be desirable for these frameworks to also offer higher-abstraction options, for example a frequency vector that aggregates the impact of multiple events.",
+   "source": "P2"
+  },
+  {
+   "text": "As 𝜏 grows, both randomizers need heavier randomization to satisfy differential privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "The stated rationale is that stronger privacy protection can be attained at that higher level of abstraction.",
+   "source": "P2"
+  }
+ ],
+ "task": "test-03",
+ "paper": "W3109067409",
+ "kind": "eval_results",
+ "unit_hash": "2464156d2c9e2639",
+ "target_words": 250,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

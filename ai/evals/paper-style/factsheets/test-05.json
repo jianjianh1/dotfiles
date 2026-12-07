@@ -1,0 +1,72 @@
+{
+ "area": "Compiler code generation and loop fusion for tensor contraction computations",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The method automatically decides the mode ordering within each tensor's data layout.",
+   "source": "P1"
+  },
+  {
+   "text": "The check is first performed with 𝑙 = 1.",
+   "source": "P1"
+  },
+  {
+   "text": "The method automatically decides a fused-loop structure.",
+   "source": "P1"
+  },
+  {
+   "text": "With 𝑙 = 2, the search looks for a solution where no intermediate is larger than a 2D matrix.",
+   "source": "P1"
+  },
+  {
+   "text": "The method's goal is to produce concrete code for an input contraction tree.",
+   "source": "P1"
+  },
+  {
+   "text": "A trivial solution that uses no fusion is certain to exist if 𝑙 is large enough.",
+   "source": "P1"
+  },
+  {
+   "text": "The authors formulate a constraint system.",
+   "source": "P1"
+  },
+  {
+   "text": "𝑙 is a given integer.",
+   "source": "P1"
+  },
+  {
+   "text": "If the check succeeds, the constraint system's solution is used to build code for the contraction tree.",
+   "source": "P1"
+  },
+  {
+   "text": "The constraint system checks whether the given contraction tree admits some implementation in which every intermediate tensor has order no greater than 𝑙.",
+   "source": "P1"
+  },
+  {
+   "text": "The procedure repeats until a solution is found.",
+   "source": "P1"
+  },
+  {
+   "text": "The fused-loop structure is chosen so that intermediate tensors have the lowest possible order.",
+   "source": "P1"
+  },
+  {
+   "text": "If the check fails, a new constraint system is formulated and solved with 𝑙 = 2.",
+   "source": "P1"
+  }
+ ],
+ "task": "test-05",
+ "paper": "W4401657015",
+ "kind": "approach_overview",
+ "unit_hash": "a1f382f5f3873899",
+ "target_words": 150,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

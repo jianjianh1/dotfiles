@@ -1,0 +1,91 @@
+{
+ "area": "Mobile app analytics for Android applications",
+ "placeholders": {},
+ "citations": {
+  "c1": "Google Firebase, an app analytics infrastructure",
+  "c2": "Recent statistics on popular apps reporting Firebase usage",
+  "c3": "Facebook Analytics, an app analytics framework",
+  "c4": "Flurry, an app analytics framework"
+ },
+ "facts": [
+  {
+   "text": "In this example, s refers to a structural component within the app, such as an Android activity.",
+   "source": "P1"
+  },
+  {
+   "text": "Data gathered through app analytics falls into two broad categories.",
+   "source": "P1"
+  },
+  {
+   "text": "Multiple analytics infrastructures are available to Android app developers for capturing and analyzing data about how their apps execute at run time.",
+   "source": "P1"
+  },
+  {
+   "text": "Google Firebase, abbreviated as Firebase, is presently the most popular of these infrastructures [c1].",
+   "source": "P1"
+  },
+  {
+   "text": "The work concentrates on Firebase.",
+   "source": "P1"
+  },
+  {
+   "text": "The complete set of these possible events can be determined beforehand, prior to the app's distribution to users.",
+   "source": "P1"
+  },
+  {
+   "text": "Aggregated across many app users, the frequencies of these events let developers learn which app features are most commonly used.",
+   "source": "P1"
+  },
+  {
+   "text": "Recent statistics on popular apps show that Firebase is used by 48% of the apps that were analyzed [c2].",
+   "source": "P1"
+  },
+  {
+   "text": "One of the two categories consists of app-specific data.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper targets event frequencies.",
+   "source": "P1"
+  },
+  {
+   "text": "Event frequencies are the simplest and most widely used kind of mobile app analytics offered by Firebase and comparable infrastructures.",
+   "source": "P1"
+  },
+  {
+   "text": "The work's core techniques carry over to additional analytics frameworks for apps, for example Facebook Analytics [c3] and Flurry [c4].",
+   "source": "P1"
+  },
+  {
+   "text": "Figure 2 depicts how app analytics works; the figure's details are explained subsequently.",
+   "source": "P1"
+  },
+  {
+   "text": "Such aggregated event frequencies also let developers learn the typical paths users take through app functionality.",
+   "source": "P1"
+  },
+  {
+   "text": "A simple example of app-specific data is an event recording that a user of the app viewed a screen s.",
+   "source": "P1"
+  }
+ ],
+ "task": "dev-06",
+ "paper": "W3094941634",
+ "kind": "approach_overview",
+ "unit_hash": "f9d43e270eaf5ac1",
+ "target_words": 220,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": [
+    "copies passage wording: s is a structural element of the app"
+   ]
+  },
+  {
+   "attempt": 2,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

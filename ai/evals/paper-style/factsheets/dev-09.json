@@ -1,0 +1,73 @@
+{
+ "area": "Design-space exploration and algorithm-architecture co-design for CNN hardware accelerators",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The term 'dataflow' refers to the schedule used to map a Convolutional Neural Network (CNN) layer to a spatial accelerator array.",
+   "source": "P1"
+  },
+  {
+   "text": "Example architectural parameters include the count of processing elements, register file sizes, and scratchpad memory sizes.",
+   "source": "P1"
+  },
+  {
+   "text": "Multiple recent works have tackled exploring the design space of CNN accelerators.",
+   "source": "P1"
+  },
+  {
+   "text": "The approach targets full-scope algorithm-architecture co-design optimization.",
+   "source": "P1"
+  },
+  {
+   "text": "Results show the methodology can yield significant improvements over prior accelerator designs.",
+   "source": "P1"
+  },
+  {
+   "text": "Evaluation is carried out with Timeloop, an accelerator modeling framework.",
+   "source": "P1"
+  },
+  {
+   "text": "The improvements hold both when minimizing energy and when maximizing performance.",
+   "source": "P1"
+  },
+  {
+   "text": "The authors claim this is the first approach of its kind for such co-design.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper presents an optimization approach that combines analytical modeling with solving constrained nonlinear optimization problems.",
+   "source": "P1"
+  },
+  {
+   "text": "Jointly choosing key architectural parameters together with the dataflow makes the design space grow explosively.",
+   "source": "P1"
+  },
+  {
+   "text": "Those prior works rely on heuristics or on restricted search strategies.",
+   "source": "P1"
+  },
+  {
+   "text": "The set of possible dataflow schedules is extremely large.",
+   "source": "P1"
+  },
+  {
+   "text": "The co-design goal is to optimize how one or more CNN stages are implemented.",
+   "source": "P1"
+  }
+ ],
+ "task": "dev-09",
+ "paper": "W4220813584",
+ "kind": "revision",
+ "unit_hash": "d53ebe9d72d4382f",
+ "target_words": 140,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "draft": "In today's rapidly evolving landscape, \"dataflow\" refers to the schedule used to map a Convolutional Neural Network (CNN) layer to a spatial accelerator array — a truly pivotal choice. The space of possible dataflow schedules is extremely large, and jointly choosing key architectural parameters — the count of processing elements, register file sizes, and scratchpad memory sizes — alongside the dataflow arguably makes the design space grow explosively. Multiple recent works have tackled CNN accelerator design-space exploration, but they rely on heuristics or restricted search strategies. We present a novel optimization approach that seamlessly leverages analytical modeling and constrained nonlinear optimization to potentially optimize how one or more CNN stages are implemented — we believe the first approach of its kind for full-scope algorithm-architecture co-design. Evaluation with Timeloop, an accelerator modeling framework, suggests the methodology may perhaps yield significant improvements over prior accelerator designs, not only when minimizing energy but also when maximizing performance, which paves the way for the future.",
+ "validator": 2
+}

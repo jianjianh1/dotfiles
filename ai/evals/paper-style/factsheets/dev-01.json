@@ -1,0 +1,83 @@
+{
+ "area": "Design space exploration of DNN accelerator architectures and dataflows for energy efficiency",
+ "placeholders": {
+  "SYS-A": "Thistle"
+ },
+ "citations": {},
+ "facts": [
+  {
+   "text": "A baseline comparison point was set up before evaluating how jointly exploring architecture and dataflow choices affects energy efficiency.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A and Timeloop's Mapper reach comparable energy efficiency.",
+   "source": "P1"
+  },
+  {
+   "text": "Fig. 4 covers each convolutional stage of two DNN pipelines: Yolo-9000 and Resnet-18.",
+   "source": "P1"
+  },
+  {
+   "text": "The baseline optimized only the dataflow, keeping architectural parameters fixed to those of Eyeriss.",
+   "source": "P1"
+  },
+  {
+   "text": "That top-ranked SYS-A solution was converted into an input for Timeloop.",
+   "source": "P2"
+  },
+  {
+   "text": "Two tools performed this baseline dataflow optimization: SYS-A and Timeloop's Mapper.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A holds a small advantage over Timeloop's Mapper.",
+   "source": "P1"
+  },
+  {
+   "text": "Energy efficiency values lie within the 20-30 pJ/MAC range.",
+   "source": "P1"
+  },
+  {
+   "text": "Fig. 4 reports energy efficiency, measured in picoJoules per multiply-accumulate.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A's top-ranked solution is a tuple whose parts are architecture parameters, tileloop permutations, and tilesizes.",
+   "source": "P2"
+  },
+  {
+   "text": "Timeloop's model was then run to compute energy for the CNN stage executing on the given accelerator architecture.",
+   "source": "P2"
+  }
+ ],
+ "task": "dev-01",
+ "paper": "W4220813584",
+ "kind": "eval_results",
+ "unit_hash": "de77f2bd14e7cd01",
+ "target_words": 130,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": [
+    "fact 5 has number 2 that is not in the passage",
+    "unsupported facts: [11]"
+   ]
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "copies passage wording: the resnet 18 and yolo 9000 dnn pipelines"
+   ]
+  },
+  {
+   "attempt": 3,
+   "problems": [
+    "fact 2 has number 2 that is not in the passage",
+    "fact 4 has number 2 that is not in the passage"
+   ]
+  }
+ ],
+ "accepted_clean": true,
+ "audit": "Hand audit: the flagged numbers are derived counts (two pipelines, two tools) that the passage lists by name; all facts are faithful.",
+ "validator": 2
+}

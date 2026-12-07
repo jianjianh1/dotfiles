@@ -1,0 +1,68 @@
+{
+ "area": "DNN execution optimization: operator fusion and tile-based execution of DNN operator pipelines",
+ "placeholders": {},
+ "citations": {
+  "c1": "XLA, a compiler that performs operator fusion as a key optimization",
+  "c2": "Prior work addressing operator fusion (one of two additional cited efforts)",
+  "c3": "Prior work addressing operator fusion (the second of two additional cited efforts)"
+ },
+ "facts": [
+  {
+   "text": "The XLA compiler [c1] applies operator fusion as an important optimization.",
+   "source": "P1"
+  },
+  {
+   "text": "The approach generates no fused kernel code.",
+   "source": "P2"
+  },
+  {
+   "text": "Operator fusion has received substantial prior research attention.",
+   "source": "P1"
+  },
+  {
+   "text": "One benefit of operator fusion is that it lowers kernel launch overhead.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper's approach fuses the execution of matching tiles over a sequence of stages.",
+   "source": "P2"
+  },
+  {
+   "text": "Additional prior works [c2, c3] have also tackled operator fusion.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper uses the term \"fusion\" in a sense that differs substantially from conventional operator fusion, where operators are combined into a single kernel.",
+   "source": "P2"
+  },
+  {
+   "text": "This is done by calling each operator's own kernel on small tiles of data.",
+   "source": "P2"
+  },
+  {
+   "text": "Operator fusion merges two or more operators from a DNN pipeline into one combined kernel.",
+   "source": "P1"
+  },
+  {
+   "text": "Compared with standard operator execution, the approach changes only the sizes of the input/output activations and the execution order.",
+   "source": "P2"
+  },
+  {
+   "text": "The approach reuses existing kernels instead of generating new ones.",
+   "source": "P2"
+  }
+ ],
+ "task": "dev-02",
+ "paper": "W4221003081",
+ "kind": "related_opening",
+ "unit_hash": "e56f87d8a833603c",
+ "target_words": 160,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

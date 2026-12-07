@@ -1374,6 +1374,26 @@ test_chpc_allocs_self_test() (
         fail "chpc-allocs.py --self-test failed"
 )
 
+# The paper-style evaluation harness ships an offline self-test: every module
+# must parse, the slop lint must reproduce the fixture counts, and
+# profile.json must carry its required keys. No network or model calls; -B
+# keeps bytecode out of the repo.
+test_paper_style_harness_selftest() (
+    local harness_dir="$DIR/ai/evals/paper-style"
+    if ! command -v python3 >/dev/null 2>&1 ||
+        ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)'; then
+        printf 'SKIP: test_paper_style_harness_selftest (python3 >= 3.8 not found)\n'
+        return 0
+    fi
+    python3 -I -B - "$harness_dir" <<'PY' || fail "paper-style harness modules do not parse"
+import ast, pathlib, sys
+for path in sorted(pathlib.Path(sys.argv[1]).rglob("*.py")):
+    ast.parse(path.read_text(encoding="utf-8"), str(path))
+PY
+    python3 -I -B "$harness_dir/pstyle.py" selftest >/dev/null ||
+        fail "paper-style harness selftest failed"
+)
+
 test_chpc_allocs_python36_compatible() (
     if ! command -v python3.6 >/dev/null 2>&1; then
         printf 'SKIP: test_chpc_allocs_python36_compatible (python3.6 not found)\n'
@@ -1726,7 +1746,9 @@ test_optional_skill_guidance() (
     grep -q '^# Peer review of plans and changes' "$guidance" || fail "cross-review missing"
     grep -q '^# Unslop human-facing writing' "$guidance" || fail "unslop rule missing"
     grep -Fq 'run the `deslop` skill as a final pass' "$guidance" || fail "deslop pass not required"
-    grep -Fq 'run the `academic-humanizer` skill first, then `deslop`' "$guidance" ||
+    grep -Fq 'use the `paper-style` skill while drafting' "$guidance" ||
+        fail "paper-style pass not routed"
+    grep -Fq 'then run `academic-humanizer`, then `deslop`' "$guidance" ||
         fail "academic-humanizer pass not routed"
     ! grep -Fq "$em_dash" "$guidance" || fail "shared guidance uses an em dash"
     ! grep -Fq 'Em-dash** with no surrounding spaces' "$technical" ||
@@ -2509,6 +2531,7 @@ main() {
     run_test test_theme_function_auto_refuses_on_legacy_tmux
     run_test test_chpc_allocs_self_test
     run_test test_chpc_allocs_python36_compatible
+    run_test test_paper_style_harness_selftest
     run_test test_skill_files_have_valid_frontmatter
     run_test test_install_claude_skills_dry_run
     run_test test_sync_agent_skills_dry_run

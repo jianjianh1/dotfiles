@@ -1,0 +1,67 @@
+{
+ "area": "High-performance sparse tensor decomposition (CPD / MTTKRP kernels on sparse tensor formats)",
+ "placeholders": {
+  "SYS-A": "STeF",
+  "SYS-B": "STeF2"
+ },
+ "citations": {},
+ "facts": [
+  {
+   "text": "Making that mode the root of a second CSF representation permits a more efficient implementation built on TTM and mTTV operations.",
+   "source": "P1"
+  },
+  {
+   "text": "Results are also given for SYS-B, which is a variant of SYS-A.",
+   "source": "P1"
+  },
+  {
+   "text": "SPLATT provides several versions of one CPD iteration.",
+   "source": "P1"
+  },
+  {
+   "text": "These SPLATT variants are labeled splatt-1, splatt-2, and splattall.",
+   "source": "P1"
+  },
+  {
+   "text": "Motivation for this layout: computing the MTTKRP for the leaf mode of the base CSF requires an MTTV operation, which can be very costly.",
+   "source": "P1"
+  },
+  {
+   "text": "The SPLATT versions differ in how many distinct tensor copies they keep: one, two, or one copy per tensor dimension.",
+   "source": "P1"
+  },
+  {
+   "text": "For every tensor, only the faster of ALTO's two versions has its performance reported.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A relies on just one CSF form of the sparse tensor.",
+   "source": "P1"
+  },
+  {
+   "text": "ALTO comes in 2 implementations: one with 64 bits indices and one with 128 bits indices.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-B keeps an extra tensor copy stored with an alternative CSF layout.",
+   "source": "P1"
+  },
+  {
+   "text": "In SYS-B's extra copy, the mode placed at the root is the leaf mode of SYS-A's base CSF representation.",
+   "source": "P1"
+  }
+ ],
+ "task": "dev-03",
+ "paper": "W4285609561",
+ "kind": "eval_results",
+ "unit_hash": "3ea65e0ee704a7b0",
+ "target_words": 180,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

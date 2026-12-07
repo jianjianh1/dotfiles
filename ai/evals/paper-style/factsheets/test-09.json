@@ -1,0 +1,73 @@
+{
+ "area": "High-performance computing: sparse linear algebra performance optimization on multicore CPUs",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The analysis covers sequential as well as parallel execution.",
+   "source": "P1"
+  },
+  {
+   "text": "Reordering is able to boost SpMV performance substantially.",
+   "source": "P1"
+  },
+  {
+   "text": "The work investigates how the performance improvements differ from one CPU to another.",
+   "source": "P1"
+  },
+  {
+   "text": "One aspect studied is what measurement methodology is suitable.",
+   "source": "P1"
+  },
+  {
+   "text": "Reordering works by rearranging where non-zero entries lie in the matrix.",
+   "source": "P1"
+  },
+  {
+   "text": "The work investigates how the performance improvements differ among reordering strategies.",
+   "source": "P1"
+  },
+  {
+   "text": "The evaluation spans several multicore CPU platforms.",
+   "source": "P1"
+  },
+  {
+   "text": "One goal of reordering is to cut the overall amount of data moved.",
+   "source": "P1"
+  },
+  {
+   "text": "Another goal of reordering is better load balancing.",
+   "source": "P1"
+  },
+  {
+   "text": "One aspect studied is the effect of load imbalance.",
+   "source": "P1"
+  },
+  {
+   "text": "One aspect studied is whether results are consistent from machine to machine.",
+   "source": "P1"
+  },
+  {
+   "text": "One aspect studied is how distinct categories of reordering strategies compare with each other.",
+   "source": "P1"
+  },
+  {
+   "text": "The study assesses how reordering a sparse matrix affects SpMV (sparse matrix-vector multiplication) speed.",
+   "source": "P1"
+  }
+ ],
+ "task": "test-09",
+ "paper": "W4415249916",
+ "kind": "revision",
+ "unit_hash": "7356e5a49ac90295",
+ "target_words": 80,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "draft": "In today's rapidly evolving computational landscape, sparse matrix-vector multiplication (SpMV) remains pivotal, and reordering, which rearranges where non-zero entries lie, may arguably potentially boost its performance substantially. Reordering seeks not only to cut overall data movement but also to improve load balancing. Leveraging several multicore CPU platforms, this novel study assesses how reordering affects SpMV speed in sequential and parallel execution, examining how gains differ across CPUs and reordering strategies. We explore suitable measurement methodology, load imbalance, and cross-machine consistency, while comparing distinct strategy categories—paving the way for seamless optimization.",
+ "validator": 2
+}

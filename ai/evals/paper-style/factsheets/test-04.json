@@ -1,0 +1,56 @@
+{
+ "area": "Differential privacy (DP) for frequency estimation of hot chains in app analytics",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The error in Figure 2a arises because this app contains far more chains than the other apps do.",
+   "source": "P1"
+  },
+  {
+   "text": "This error leads to many hot chains being wrongly identified, i.e., numerous false positives, as shown in Figure 3a.",
+   "source": "P1"
+  },
+  {
+   "text": "The DP approaches yield inaccurate estimates for low-frequency chains.",
+   "source": "P1"
+  },
+  {
+   "text": "This app has a large number of chains that occur with low frequency.",
+   "source": "P1"
+  },
+  {
+   "text": "The false-positive hot chains themselves carry substantial cumulative error.",
+   "source": "P1"
+  },
+  {
+   "text": "Figure 2a reveals the root causes of the observed behavior for this app.",
+   "source": "P1"
+  },
+  {
+   "text": "When false-positive hot chains are excluded, the cumulative error shown in Figure 5a becomes comparable to the levels seen for the other apps.",
+   "source": "P1"
+  },
+  {
+   "text": "Chain frequencies in this app are not uniformly distributed.",
+   "source": "P1"
+  },
+  {
+   "text": "Figure 2a shows that, with 1000 users, this app's estimates accumulate a high total (cumulative) error.",
+   "source": "P1"
+  }
+ ],
+ "task": "test-04",
+ "paper": "W3185817709",
+ "kind": "eval_results",
+ "unit_hash": "0d3b601cd832ae14",
+ "target_words": 110,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

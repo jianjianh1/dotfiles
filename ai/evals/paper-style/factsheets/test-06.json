@@ -1,0 +1,58 @@
+{
+ "area": "High-performance computing: data movement lower bounds for sparse matrix-matrix multiplication (SpGEMM)",
+ "placeholders": {},
+ "citations": {
+  "c1": "Prior work giving techniques for deriving data movement lower bounds for dense matrix-matrix multiplication"
+ },
+ "facts": [
+  {
+   "text": "Storing a sparse matrix in CSR format takes two words for each nonzero.",
+   "source": "P1"
+  },
+  {
+   "text": "The generalized bound is very loose when contrasted with a basic data-footprint lower bound.",
+   "source": "P1"
+  },
+  {
+   "text": "The dense-case lower-bound approach extends to the sparse matrix-matrix multiplication case.",
+   "source": "P1"
+  },
+  {
+   "text": "The data-footprint lower bound is the overall word count required to store both the input matrices and the output matrix.",
+   "source": "P1"
+  },
+  {
+   "text": "The generalized sparse bound is expressed in terms of NOps.",
+   "source": "P1"
+  },
+  {
+   "text": "NOps denotes the count of update operations (multiply-add) performed.",
+   "source": "P1"
+  },
+  {
+   "text": "Prior techniques exist for deriving lower bounds on data movement for dense matrix-matrix multiplication [c1].",
+   "source": "P1"
+  },
+  {
+   "text": "Of the two CSR words per nonzero, one holds the column index and the other holds the nonzero element's value.",
+   "source": "P1"
+  },
+  {
+   "text": "Consequently, when computing C = A × B, the data-volume lower bound equals 2 ∗ (nnzA + nnzB + nnzC).",
+   "source": "P1"
+  }
+ ],
+ "task": "test-06",
+ "paper": "W2786790754",
+ "kind": "approach_overview",
+ "unit_hash": "cab777e872aaf78a",
+ "target_words": 100,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "audit": "Validated before the overlap check covered citation descriptions; copies passage wording: data movement lower bounds for dense matrix matrix; movement lower bounds for dense matrix matrix multiplication. The shared runs are a cited work's topic phrase; kept as used in the recorded runs."
+}

@@ -1,0 +1,96 @@
+{
+ "area": "Differential privacy for mobile app analytics (security and privacy, software engineering)",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The second contribution instantiates the design for Android apps built on Google Firebase.",
+   "source": "P2"
+  },
+  {
+   "text": "This analysis simulates various execution scenarios and characterizes the privacy/accuracy trade-offs of each.",
+   "source": "P2"
+  },
+  {
+   "text": "The authors pursue this goal using differential privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "Existing approaches cannot solve this problem, so the authors develop a new design.",
+   "source": "P2"
+  },
+  {
+   "text": "This instantiation keeps privacy logic apart from the application's code.",
+   "source": "P2"
+  },
+  {
+   "text": "The analysis gives app developers critical insights before deployment.",
+   "source": "P2"
+  },
+  {
+   "text": "The first contribution is a conceptual design that governs how data is collected.",
+   "source": "P2"
+  },
+  {
+   "text": "Examples of such sensitive information include an app user's travel interests, health conditions, dietary choices, and political beliefs.",
+   "source": "P2"
+  },
+  {
+   "text": "Customers and governments are growing more worried about the privacy consequences of this kind of data collection.",
+   "source": "P1"
+  },
+  {
+   "text": "The user's interactions with that content are reported to the app's analytics infrastructure.",
+   "source": "P2"
+  },
+  {
+   "text": "The new design specifies how the app collects data during execution and how that data is randomized to satisfy differential privacy.",
+   "source": "P2"
+  },
+  {
+   "text": "The third contribution is a set of techniques that automatically characterize the design space.",
+   "source": "P2"
+  },
+  {
+   "text": "Mobile app analytics collects fine-grained information on very large numbers of users, on the order of millions.",
+   "source": "P1"
+  },
+  {
+   "text": "To give rigorous privacy guarantees for this information, the authors design a differentially-private solution for this data gathering.",
+   "source": "P2"
+  },
+  {
+   "text": "Differential privacy is described as a leading framework for designing algorithms that analyze data while preserving privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "Privacy-preserving variants of mobile app analytics are therefore very desirable.",
+   "source": "P1"
+  },
+  {
+   "text": "The instantiation uses code rewriting to automatically add privacy-related code and to automate how that code evolves.",
+   "source": "P2"
+  },
+  {
+   "text": "The work applies differential privacy to content that is generated dynamically, fetched from a content server, and shown to the app user.",
+   "source": "P2"
+  },
+  {
+   "text": "Unlike the problems addressed in related earlier work, these analytics may reveal a large amount of sensitive information.",
+   "source": "P2"
+  }
+ ],
+ "task": "dev-10",
+ "paper": "W3094941634",
+ "kind": "abstract",
+ "unit_hash": "1ac9eecea21f27f2",
+ "target_words": 250,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

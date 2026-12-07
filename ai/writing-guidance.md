@@ -37,21 +37,34 @@ sent elsewhere, such as docs, READMEs, pull request descriptions, reports,
 proposals, and paper text. If that skill is not installed, apply this
 checklist and say the skill was unavailable.
 
-For academic text, run the `academic-humanizer` skill first, then `deslop`.
-Academic text means papers and their sections, abstracts, theses, rebuttals
-and reviewer responses, grant and fellowship proposals such as NSF or NIH, and
-research reports with empirical claims, such as a `research-project` report.
-Use both passes when you draft or revise a paragraph or more of academic text
-the user will submit or save, including drafts you return in chat. Discussing
-an academic topic does not trigger them.
+For academic text, use the `paper-style` skill while drafting, or as the first
+pass when revising, then run `academic-humanizer`, then `deslop`. Academic text
+means papers and their sections, abstracts, theses, rebuttals and reviewer
+responses, grant and fellowship proposals such as NSF or NIH, and research
+reports with empirical claims, such as a `research-project` report. Use all
+three passes when you draft or revise a paragraph or more of academic text the
+user will submit or save, including drafts you return in chat. Discussing an
+academic topic does not trigger them.
 
-In the `deslop` pass, keep what `academic-humanizer` preserved: evidence-tied
-hedging, passive voice where the actor does not matter, every number, result,
-equation, and citation, and a proposal's vision statements. When you edit the
-user's existing text, include the skill's change report and confirm that no
-number, result, equation, or citation changed. If `academic-humanizer` is not
-installed, say so and run `deslop` alone. If `deslop` is not installed, apply
-this checklist in its place and say so.
+In the `academic-humanizer` and `deslop` passes, keep what `paper-style`
+prescribes: its sentence and paragraph conventions, its level of detail,
+evidence-tied hedging, and passive voice where the actor does not matter.
+Unless the user asks for a substantive rewrite, do not smooth, reorder, or
+polish the draft: keep sentences of fewer than 40
+words whose parts belong together unsplit (this takes precedence over the
+advice to split long sentences), keep its plain reporting frames ("We note
+that", "It may be seen that"), add no bridging phrases, and add no summary or
+causal explanation that the input does not contain. A section may open with a
+one-sentence preview ("This section presents ..."), the one structural
+exception `paper-style` names. Every other rule in this file still applies.
+
+In the `deslop` pass, also keep what `academic-humanizer` preserved: every
+number, result, equation, and citation, and a proposal's vision statements.
+When you edit the user's existing text, include the humanizer's change report
+and confirm that no number, result, equation, or citation changed. If
+`paper-style` or `academic-humanizer` is not installed, say so and run the
+passes that are. If `deslop` is not installed, apply this checklist in its
+place and say so.
 
 # Peer review of plans and changes
 

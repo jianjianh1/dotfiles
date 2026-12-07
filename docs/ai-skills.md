@@ -85,14 +85,26 @@ use `premortem-analysis` below.
 | [`bibtex-fetch`](../ai/skills/bibtex-fetch/SKILL.md) | DOI, arXiv ID, `.bib`, BibTeX entries, citation auditing |
 | [`paper-review`](../ai/skills/paper-review/SKILL.md) | drafting reviewer comments, scoring rubrics, critiquing a draft, reproducibility checks |
 | [`technical-writing`](../ai/skills/technical-writing/SKILL.md) | READMEs, docs, paper sections, blog posts, markdown style, active voice, AI-tell removal |
+| [`paper-style`](../ai/skills/paper-style/SKILL.md) | drafting or revising any academic text: section moves, paragraph and sentence conventions, and result reporting measured on papers by the Sadayappan and Rountev groups |
 
 When either agent drafts or revises academic text (a paper, abstract, thesis,
-rebuttal, grant proposal, or research report), the shared guidance has it run
-the upstream [`academic-humanizer`](#from-aiscientists-devacademic-humanizer)
-skill and then `deslop`. These skills link to it at the point of use:
-`latex-paper` and `technical-writing` list it as a final pass,
-`paper-review` uses its claim-evidence checks as review criteria, and
-`research-project` runs both passes on `report.md`.
+rebuttal, grant proposal, or research report), the shared guidance has it use
+`paper-style` while drafting, or as the first revision pass, then run the
+upstream [`academic-humanizer`](#from-aiscientists-devacademic-humanizer)
+skill and then `deslop`. These skills link to the passes at the point of use:
+`latex-paper` and `technical-writing` list them as the final passes,
+`paper-review` uses the humanizer's claim-evidence checks as review criteria,
+and `research-project` runs all three on `report.md`.
+
+`paper-style` draws on corpus measurements and was revised against held-out
+papers. The harness in
+[`ai/evals/paper-style/`](../ai/evals/paper-style/README.md) downloads
+open-access papers by both groups, derives a numeric profile from a train
+split, and scores Claude's drafts against the real sections of held-out papers
+with a slop lint, stylometric distance, and a blind Codex judge. Its README
+explains how to rerun the convergence loop. Paper text stays in
+`~/.local/share/paper-style`, outside this public repository; the repo keeps
+metadata, fact sheets, the profile, and the harness.
 
 ### Agent orchestration
 

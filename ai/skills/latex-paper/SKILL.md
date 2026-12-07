@@ -145,5 +145,6 @@ entries.
 - [[technical-writing]] for the prose itself (active voice, etc.)
 - [[research-paper-writing]] for section structure and argument flow
   (abstract → introduction → method → experiments → conclusion)
-- [[academic-humanizer]], then [[deslop]], as the final passes on the paper's
-  prose; neither changes numbers, results, equations, or cite keys
+- [[paper-style]] while drafting, then [[academic-humanizer]] and [[deslop]]
+  as the final passes on the paper's prose; none of them changes numbers,
+  results, equations, or cite keys

@@ -1,0 +1,84 @@
+{
+ "area": "Deep learning systems: GPU memory limits when training and running inference on very large images",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "Leading machine learning frameworks, such as PyTorch and TensorFlow, impose a memory requirement for running training or inference of a neural network pipeline on GPUs.",
+   "source": "P1"
+  },
+  {
+   "text": "The experiments show improved functionality/performance relative to existing frameworks.",
+   "source": "P1"
+  },
+  {
+   "text": "Training deep learning models on extremely large inputs is a major difficulty.",
+   "source": "P1"
+  },
+  {
+   "text": "The requirement is that the combined GPU memory must exceed the activation size at every stage of the pipeline.",
+   "source": "P1"
+  },
+  {
+   "text": "Experiments were run using PyTorch.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper proposes a solution that combines tiling with check-pointing.",
+   "source": "P1"
+  },
+  {
+   "text": "Graphics Processing Units (GPUs) are the main hardware used to train deep learning models and to run inference with them.",
+   "source": "P1"
+  },
+  {
+   "text": "One application needing such pipelines is computational pathology, which uses Whole Slide Imaging (WSI).",
+   "source": "P1"
+  },
+  {
+   "text": "The solution works no matter how much global memory a GPU has.",
+   "source": "P1"
+  },
+  {
+   "text": "Another application is computational neuroscience, which involves analyzing brain fMRI images.",
+   "source": "P1"
+  },
+  {
+   "text": "In patch-based modeling, each image is handled as a set of small pieces.",
+   "source": "P1"
+  },
+  {
+   "text": "The authors describe patch-based approaches as sub-optimal.",
+   "source": "P1"
+  },
+  {
+   "text": "This difficulty arises when building deep learning pipelines for datasets of extremely large digital images.",
+   "source": "P1"
+  },
+  {
+   "text": "The solution allows arbitrarily large images to be processed directly, without splitting them into patches.",
+   "source": "P1"
+  },
+  {
+   "text": "The solution works no matter how many GPUs can be used.",
+   "source": "P1"
+  },
+  {
+   "text": "Because of this requirement, current deep learning pipelines for these applications have had to adopt \"patch-based\" modeling.",
+   "source": "P1"
+  }
+ ],
+ "task": "dev-12",
+ "paper": "W4221003081",
+ "kind": "abstract",
+ "unit_hash": "7dc0fd80ed1d6647",
+ "target_words": 190,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

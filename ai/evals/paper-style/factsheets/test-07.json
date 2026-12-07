@@ -1,0 +1,68 @@
+{
+ "area": "High-performance sparse linear algebra (sparse matrix-vector and sparse matrix-matrix multiplication)",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "Scientific and engineering modeling and simulation are among the application areas relying on sparse matrix computations.",
+   "source": "P1"
+  },
+  {
+   "text": "The variants differ according to whether each operand is sparse or dense.",
+   "source": "P2"
+  },
+  {
+   "text": "The goal of the GraphBLAS API is to let graph algorithms be implemented in a portable way.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper restricts its scope to the most commonly employed variants of sparse matrix-vector (MV) and matrix-matrix (MM) multiplication.",
+   "source": "P2"
+  },
+  {
+   "text": "Large-scale data analytics is another application area relying on sparse matrix computations.",
+   "source": "P1"
+  },
+  {
+   "text": "Such portable graph algorithm code is meant to build on efficient implementations of core sparse matrix operations.",
+   "source": "P1"
+  },
+  {
+   "text": "The first variant studied is SpMV: a sparse matrix multiplied by a dense vector.",
+   "source": "P2"
+  },
+  {
+   "text": "An API grounded in sparse linear algebra is being specified by the GraphBLAS consortium.",
+   "source": "P1"
+  },
+  {
+   "text": "Many graph algorithms can be expressed in terms of sparse linear algebra over semi-rings.",
+   "source": "P1"
+  },
+  {
+   "text": "Many compute-intensive applications depend centrally on sparse matrix computations.",
+   "source": "P1"
+  },
+  {
+   "text": "The second variant studied is SpGEMM: a sparse matrix multiplied by another sparse matrix.",
+   "source": "P2"
+  },
+  {
+   "text": "Sparse matrix operations come in multiple variants.",
+   "source": "P2"
+  }
+ ],
+ "task": "test-07",
+ "paper": "W2786790754",
+ "kind": "intro_opening",
+ "unit_hash": "dea307df31326850",
+ "target_words": 120,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

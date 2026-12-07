@@ -115,7 +115,7 @@ real defects, not "I knew what I meant" defects. Then:
 3. The ones you can't fix and can't defend are your honest weaknesses;
    surface them in the limitations section, don't bury them.
 4. Before resubmitting, run the academic writing passes from the shared
-   guidance: [[academic-humanizer]], then [[deslop]].
+   guidance: [[paper-style]], then [[academic-humanizer]], then [[deslop]].
 
 ## What good reviewer comments look like
 

@@ -1,0 +1,150 @@
+{
+ "dev": [
+  {
+   "paper": "W4220813584",
+   "kind": "eval_results",
+   "target_words": 130,
+   "id": "dev-01"
+  },
+  {
+   "paper": "W4221003081",
+   "kind": "related_opening",
+   "target_words": 160,
+   "id": "dev-02"
+  },
+  {
+   "paper": "W4285609561",
+   "kind": "eval_results",
+   "target_words": 180,
+   "id": "dev-03"
+  },
+  {
+   "paper": "W4384705369",
+   "kind": "eval_results",
+   "target_words": 150,
+   "id": "dev-04"
+  },
+  {
+   "paper": "W1963662424",
+   "kind": "approach_overview",
+   "target_words": 150,
+   "id": "dev-05"
+  },
+  {
+   "paper": "W3094941634",
+   "kind": "approach_overview",
+   "target_words": 220,
+   "id": "dev-06"
+  },
+  {
+   "paper": "W4384705369",
+   "kind": "intro_opening",
+   "target_words": 180,
+   "id": "dev-07"
+  },
+  {
+   "paper": "W1963662424",
+   "kind": "intro_opening",
+   "target_words": 310,
+   "id": "dev-08"
+  },
+  {
+   "paper": "W4220813584",
+   "kind": "revision",
+   "target_words": 140,
+   "id": "dev-09"
+  },
+  {
+   "paper": "W3094941634",
+   "kind": "abstract",
+   "target_words": 250,
+   "id": "dev-10"
+  },
+  {
+   "paper": "W4285609561",
+   "kind": "abstract",
+   "target_words": 120,
+   "id": "dev-11"
+  },
+  {
+   "paper": "W4221003081",
+   "kind": "abstract",
+   "target_words": 190,
+   "id": "dev-12"
+  }
+ ],
+ "test": [
+  {
+   "paper": "W2070079053",
+   "kind": "contributions",
+   "target_words": 100,
+   "id": "test-01"
+  },
+  {
+   "paper": "W4415249916",
+   "kind": "related_opening",
+   "target_words": 140,
+   "id": "test-02"
+  },
+  {
+   "paper": "W3109067409",
+   "kind": "eval_results",
+   "target_words": 250,
+   "id": "test-03"
+  },
+  {
+   "paper": "W3185817709",
+   "kind": "eval_results",
+   "target_words": 110,
+   "id": "test-04"
+  },
+  {
+   "paper": "W4401657015",
+   "kind": "approach_overview",
+   "target_words": 150,
+   "id": "test-05"
+  },
+  {
+   "paper": "W2786790754",
+   "kind": "approach_overview",
+   "target_words": 100,
+   "id": "test-06"
+  },
+  {
+   "paper": "W2786790754",
+   "kind": "intro_opening",
+   "target_words": 120,
+   "id": "test-07"
+  },
+  {
+   "paper": "W3109067409",
+   "kind": "intro_opening",
+   "target_words": 320,
+   "id": "test-08"
+  },
+  {
+   "paper": "W4415249916",
+   "kind": "revision",
+   "target_words": 80,
+   "id": "test-09"
+  },
+  {
+   "paper": "W4401657015",
+   "kind": "abstract",
+   "target_words": 200,
+   "id": "test-10"
+  },
+  {
+   "paper": "W2786790754",
+   "kind": "abstract",
+   "target_words": 130,
+   "id": "test-11"
+  },
+  {
+   "paper": "W3109067409",
+   "kind": "abstract",
+   "target_words": 320,
+   "id": "test-12"
+  }
+ ]
+}

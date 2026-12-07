@@ -1,0 +1,100 @@
+{
+ "area": "Software engineering and data privacy: differentially-private profiling of deployed software",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "A central insight shaping the design is that event frequencies are strongly correlated because of the static code structure.",
+   "source": "P1"
+  },
+  {
+   "text": "The authors describe the results as promising and take them as evidence that the approach is a good option for profiling frequencies in deployed software while preserving privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "This kind of solution is attractive to several stakeholder groups: government agencies, infrastructure providers, software developers, and software users.",
+   "source": "P1"
+  },
+  {
+   "text": "Applied to software profiling, differential privacy lets profiling information be gathered and analyzed privately across numerous users of software that has been deployed.",
+   "source": "P1"
+  },
+  {
+   "text": "In the approach, frequency information is reported after random noise sampled from the Laplace distribution is added to it.",
+   "source": "P1"
+  },
+  {
+   "text": "All differentially-private schemes face a trade-off between two competing goals: privacy and accuracy.",
+   "source": "P1"
+  },
+  {
+   "text": "A linear programming (LP) formulation is used to compute how large the random noise must be for privacy protection to be meaningful given these linear constraints.",
+   "source": "P1"
+  },
+  {
+   "text": "For a significant subclass of constraints, the authors build an efficient specialization of the general approach.",
+   "source": "P1"
+  },
+  {
+   "text": "Differential privacy protections need to take these correlations into account.",
+   "source": "P1"
+  },
+  {
+   "text": "Experimental finding (1): the proposed randomization is substantially more accurate than related prior work.",
+   "source": "P1"
+  },
+  {
+   "text": "Differential privacy lets useful statistics about a population be obtained while limiting how much is disclosed about any single individual in it.",
+   "source": "P1"
+  },
+  {
+   "text": "As a demonstration, the approach is used to implement method frequency profiling with differential privacy for Android apps.",
+   "source": "P1"
+  },
+  {
+   "text": "Experimental finding (2): strong privacy protection and high accuracy can be obtained together.",
+   "source": "P1"
+  },
+  {
+   "text": "If the correlations are ignored, a privacy guarantee that looks strong is in fact weaker than it seems.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper proposes an approach for collecting frequency vectors from software executions under differential privacy.",
+   "source": "P1"
+  },
+  {
+   "text": "Rather than solving an LP, this specialized solution performs reachability analysis on a constraint graph.",
+   "source": "P1"
+  },
+  {
+   "text": "Experimental finding (3): the experiments underscore that linear constraints matter for how the randomization is designed.",
+   "source": "P1"
+  },
+  {
+   "text": "An experimental study is conducted to characterize the privacy-accuracy trade-offs.",
+   "source": "P1"
+  },
+  {
+   "text": "Based on this insight, the paper proposes a new, general scheme for differentially-private profiling that applies when linear inequalities can capture the correlations among frequencies.",
+   "source": "P1"
+  },
+  {
+   "text": "Differential privacy is a prominent theoretical framework used for gathering and analyzing data while protecting privacy.",
+   "source": "P1"
+  }
+ ],
+ "task": "test-12",
+ "paper": "W3109067409",
+ "kind": "abstract",
+ "unit_hash": "1f6a8dd9188bd0bc",
+ "target_words": 320,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

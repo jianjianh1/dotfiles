@@ -1,0 +1,117 @@
+{
+ "area": "High-performance computing: parallel programming models and libraries for distributed and out-of-core array data",
+ "placeholders": {},
+ "citations": {
+  "c1": "Reference [19], one of the cited works describing the Global Arrays (GA) library",
+  "c2": "Reference [20], one of the cited works describing the Global Arrays (GA) library",
+  "c3": "Reference [21], cited for large computational chemistry applications built on GA, such as NWChem",
+  "c4": "Reference [18], the work introducing the Disk Resident Arrays (DRA) model"
+ },
+ "facts": [
+  {
+   "text": "Under GA, programmers manage data locality explicitly.",
+   "source": "P1"
+  },
+  {
+   "text": "GA also takes into account that accessing local data is quicker than accessing remote data.",
+   "source": "P1"
+  },
+  {
+   "text": "DRA brings GA's advantages to programs whose arrays exceed the available memory.",
+   "source": "P2"
+  },
+  {
+   "text": "Combined, GA and DRA give a single, unified programming model covering multiple memory-hierarchy levels.",
+   "source": "P2"
+  },
+  {
+   "text": "Languages that can use the library: Python, Fortran 90, Fortran 77, C++, and C.",
+   "source": "P1"
+  },
+  {
+   "text": "Because GA accounts for the overhead of communicating remote data, it encourages reuse of data and locality of reference.",
+   "source": "P1"
+  },
+  {
+   "text": "The approach also offers a programming model less complex than message passing.",
+   "source": "P2"
+  },
+  {
+   "text": "Through a simple interface, programmers work with on-disk data as arrays instead of as files.",
+   "source": "P2"
+  },
+  {
+   "text": "DRA includes functions that move data blocks from global arrays to disk resident arrays and back.",
+   "source": "P2"
+  },
+  {
+   "text": "Moving data from the global address space into local memory, or the reverse, requires explicit function calls.",
+   "source": "P1"
+  },
+  {
+   "text": "GA's functionality has been valuable in many important applications in computational chemistry, including NWChem [c3].",
+   "source": "P1"
+  },
+  {
+   "text": "The GA model makes the memory hierarchy of current high-performance computers visible to programmers.",
+   "source": "P1"
+  },
+  {
+   "text": "Among GA's advantages highlighted: no need for complicated index calculations, and optimized communication of arrays.",
+   "source": "P2"
+  },
+  {
+   "text": "The GA programming model is interoperable with message passing.",
+   "source": "P1"
+  },
+  {
+   "text": "The Global Arrays (GA) library [c1] [c2] offers a programming model based on shared memory.",
+   "source": "P1"
+  },
+  {
+   "text": "Complete MPI functionality can be applied to GA data as well as to non-GA data.",
+   "source": "P1"
+  },
+  {
+   "text": "DRA represents arrays on disk.",
+   "source": "P2"
+  },
+  {
+   "text": "Those computational chemistry applications consist of more than one million lines of code.",
+   "source": "P1"
+  },
+  {
+   "text": "Within that unified model, the user decides where data is placed across the memory hierarchy.",
+   "source": "P2"
+  },
+  {
+   "text": "GA centers on array data types and on blocked access patterns.",
+   "source": "P1"
+  },
+  {
+   "text": "GA, like distributed shared-memory models, uses an acquire-release protocol that is explicit.",
+   "source": "P1"
+  },
+  {
+   "text": "This approach has been demonstrated to yield significant performance gains.",
+   "source": "P2"
+  },
+  {
+   "text": "DRA (Disk Resident Arrays) [c4] carries the GA programming model over to secondary storage (Fig. 1).",
+   "source": "P2"
+  }
+ ],
+ "task": "dev-08",
+ "paper": "W1963662424",
+ "kind": "intro_opening",
+ "unit_hash": "5f83d4acd9237030",
+ "target_words": 310,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

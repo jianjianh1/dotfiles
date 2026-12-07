@@ -1,0 +1,64 @@
+{
+ "area": "High-performance computing: sparse linear algebra kernels (SpGEMM) on GPUs and data movement analysis",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The resulting implementation is claimed to be the fastest SpGEMM code for GPUs.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper combines lower-bound and upper-bound analyses of how much data SpGEMM must move.",
+   "source": "P1"
+  },
+  {
+   "text": "Tight lower bounds on data movement have been established for dense matrix-vector multiplication.",
+   "source": "P1"
+  },
+  {
+   "text": "Dense matrix-vector multiplication on large matrices is constrained by memory bandwidth.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper also uses measurements from hardware counters.",
+   "source": "P1"
+  },
+  {
+   "text": "The sparse case shows the opposite trend: sparse matrix-matrix multiplication (SpGEMM) usually performs far worse than sparse matrix-vector multiplication (SpMV).",
+   "source": "P1"
+  },
+  {
+   "text": "Insights from the analysis are used to design an adaptive strategy for distributing work across threads.",
+   "source": "P1"
+  },
+  {
+   "text": "For large dense matrices, matrix-vector multiplication achieves substantially lower performance than matrix-matrix multiplication.",
+   "source": "P1"
+  },
+  {
+   "text": "GPU implementations of these dense operations exist whose performance comes very near the roofline limits derived from operational intensity.",
+   "source": "P1"
+  },
+  {
+   "text": "The goal of this analysis is to understand what limits the performance of current GPU SpGEMM implementations.",
+   "source": "P1"
+  },
+  {
+   "text": "Tight lower bounds on data movement have been established for dense matrix-matrix multiplication.",
+   "source": "P1"
+  }
+ ],
+ "task": "test-11",
+ "paper": "W2786790754",
+ "kind": "abstract",
+ "unit_hash": "6b65f4dc21147f2c",
+ "target_words": 130,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

@@ -1,0 +1,1571 @@
+{
+ "note": "Metadata only. Paper text stays in $PAPER_STYLE_HOME/corpus.",
+ "authors": {
+  "sadayappan": "A5027517817",
+  "rountev": "A5039624297"
+ },
+ "papers": [
+  {
+   "id": "W2786544209",
+   "split": "train",
+   "doi": "https://doi.org/10.1145/3178487.3178500",
+   "arxiv": null,
+   "title": "Register optimizations for stencils on GPUs",
+   "year": 2018,
+   "venue": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+   "n_authors": 6,
+   "group": "joint",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": "mid"
+   },
+   "cited_by": 58,
+   "pdf_source": null
+  },
+  {
+   "id": "W4247892746",
+   "split": "train",
+   "doi": "https://doi.org/10.1109/sc.2012.30",
+   "arxiv": null,
+   "title": "Code generation for parallel execution of a class of irregular loops on distributed memory systems",
+   "year": 2012,
+   "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",
+   "n_authors": 6,
+   "group": "joint",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": "mid"
+   },
+   "cited_by": 56,
+   "pdf_source": null
+  },
+  {
+   "id": "W2055097344",
+   "split": "train",
+   "doi": "https://doi.org/10.1109/mobs.2013.6614215",
+   "arxiv": null,
+   "title": "Testing for poor responsiveness in android applications",
+   "year": 2013,
+   "venue": null,
+   "n_authors": 3,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 103,
+   "pdf_source": null
+  },
+  {
+   "id": "W3082133206",
+   "split": "train",
+   "doi": null,
+   "arxiv": null,
+   "title": "Differentially-Private Control-Flow Node Coverage for Software Usage Analysis",
+   "year": 2020,
+   "venue": "USENIX Security Symposium",
+   "n_authors": 4,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 27,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10191952"
+  },
+  {
+   "id": "W2996609486",
+   "split": "train",
+   "doi": "https://doi.org/10.1109/scam.2019.00037",
+   "arxiv": null,
+   "title": "Introducing Privacy in Screen Event Frequency Analysis for Android Apps",
+   "year": 2019,
+   "venue": "IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM)",
+   "n_authors": 4,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 7,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10191951"
+  },
+  {
+   "id": "W3007734006",
+   "split": "train",
+   "doi": "https://doi.org/10.1145/3377555.3377887",
+   "arxiv": null,
+   "title": "A study of event frequency profiling with differential privacy",
+   "year": 2020,
+   "venue": null,
+   "n_authors": 5,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 6,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10191953"
+  },
+  {
+   "id": "W2914631005",
+   "split": "train",
+   "doi": "https://doi.org/10.1145/3293883.3295712",
+   "arxiv": null,
+   "title": "Adaptive sparse tiling for sparse matrix multiplication",
+   "year": 2019,
+   "venue": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 242,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10099632"
+  },
+  {
+   "id": "W2095836023",
+   "split": "train",
+   "doi": "https://doi.org/10.14778/1938545.1938548",
+   "arxiv": "1103.2405",
+   "title": "Fast sparse matrix-vector multiplication on GPUs: implications for graph mining",
+   "year": 2011,
+   "venue": "Proceedings of the VLDB Endowment",
+   "n_authors": 3,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 151,
+   "pdf_source": null
+  },
+  {
+   "id": "W2063774307",
+   "split": "train",
+   "doi": "https://doi.org/10.1109/sc.2010.14",
+   "arxiv": null,
+   "title": "Combined Iterative and Model-driven Optimization in an Automatic Parallelization Framework",
+   "year": 2010,
+   "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",
+   "n_authors": 6,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 86,
+   "pdf_source": "https://hal.inria.fr/inria-00551067/document"
+  },
+  {
+   "id": "W1969991578",
+   "split": "train",
+   "doi": "https://doi.org/10.1007/s10766-013-0241-1",
+   "arxiv": null,
+   "title": "Predictive Modeling in a Polyhedral Optimization Space",
+   "year": 2013,
+   "venue": "International Journal of Parallel Programming",
+   "n_authors": 6,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 70,
+   "pdf_source": null
+  },
+  {
+   "id": "W2971508019",
+   "split": "train",
+   "doi": "https://doi.org/10.1109/ipdps.2019.00023",
+   "arxiv": "1904.03329",
+   "title": "Load-Balanced Sparse MTTKRP on GPUs",
+   "year": 2019,
+   "venue": "IEEE International Parallel and Distributed Processing Symposium (IPDPS)",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 67,
+   "pdf_source": null
+  },
+  {
+   "id": "W2986686333",
+   "split": "train",
+   "doi": "https://doi.org/10.1145/3295500.3356216",
+   "arxiv": null,
+   "title": "An efficient mixed-mode representation of sparse tensors",
+   "year": 2019,
+   "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",
+   "n_authors": 6,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 53,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10172913"
+  },
+  {
+   "id": "W4221003081",
+   "split": "dev",
+   "doi": "https://doi.org/10.1145/3497776.3517766",
+   "arxiv": null,
+   "title": "Training of deep learning pipelines on memory-constrained GPUs via segmented fused-tiled execution",
+   "year": 2022,
+   "venue": "ACM SIGPLAN International Conference on Compiler Construction (CC)",
+   "n_authors": 6,
+   "group": "joint",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": "mid"
+   },
+   "cited_by": 5,
+   "pdf_source": null
+  },
+  {
+   "id": "W4220813584",
+   "split": "dev",
+   "doi": "https://doi.org/10.1109/cgo53902.2022.9741281",
+   "arxiv": null,
+   "title": "Comprehensive Accelerator-Dataflow Co-design Optimization for Convolutional Neural Networks",
+   "year": 2022,
+   "venue": "Proceedings of the CGO/Proceedings of the ... CGO",
+   "n_authors": 4,
+   "group": "joint",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": "mid"
+   },
+   "cited_by": 9,
+   "pdf_source": null
+  },
+  {
+   "id": "W3094941634",
+   "split": "dev",
+   "doi": "https://doi.org/10.1109/icsme46990.2020.00034",
+   "arxiv": null,
+   "title": "Introducing Differential Privacy Mechanisms for Mobile App Analytics of Dynamic Content",
+   "year": 2020,
+   "venue": "IEEE International Conference on Software Maintenance (ICSM)",
+   "n_authors": 5,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 4,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10191957"
+  },
+  {
+   "id": "W4285609561",
+   "split": "dev",
+   "doi": "https://doi.org/10.1109/ipdps53621.2022.00097",
+   "arxiv": null,
+   "title": "Sparsity-Aware Tensor Decomposition",
+   "year": 2022,
+   "venue": "IEEE International Parallel and Distributed Processing Symposium (IPDPS)",
+   "n_authors": 4,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 11,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10406772"
+  },
+  {
+   "id": "W4384705369",
+   "split": "dev",
+   "doi": "https://doi.org/10.1109/ipdps54959.2023.00058",
+   "arxiv": null,
+   "title": "Communication Optimization for Distributed Execution of Graph Neural Networks",
+   "year": 2023,
+   "venue": "IEEE International Parallel and Distributed Processing Symposium (IPDPS)",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 14,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10427427"
+  },
+  {
+   "id": "W1963662424",
+   "split": "dev",
+   "doi": "https://doi.org/10.1007/s11227-006-7955-4",
+   "arxiv": null,
+   "title": "Layout transformation support for the disk resident arrays framework",
+   "year": 2006,
+   "venue": "The Journal of Supercomputing",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 6,
+   "pdf_source": "http://csc.lsu.edu/~gb/TCE/Publications/PlDRACopy-JS06.pdf"
+  },
+  {
+   "id": "W4401657015",
+   "split": "test",
+   "doi": "https://doi.org/10.1145/3689342",
+   "arxiv": "2401.04836",
+   "title": "CoNST: Code Generator for Sparse Tensor Networks",
+   "year": 2024,
+   "venue": "ACM Transactions on Architecture and Code Optimization",
+   "n_authors": 5,
+   "group": "joint",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": "mid"
+   },
+   "cited_by": 11,
+   "pdf_source": null
+  },
+  {
+   "id": "W3109067409",
+   "split": "test",
+   "doi": "https://doi.org/10.1145/3428271",
+   "arxiv": null,
+   "title": "Differentially-private software frequency profiling under linear constraints",
+   "year": 2020,
+   "venue": "Proceedings of the ACM on Programming Languages",
+   "n_authors": 5,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 3,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10298762"
+  },
+  {
+   "id": "W3185817709",
+   "split": "test",
+   "doi": "https://doi.org/10.4230/lipics.ecoop.2021.8",
+   "arxiv": null,
+   "title": "Differential Privacy for Coverage Analysis of Software Traces",
+   "year": 2021,
+   "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+   "n_authors": 5,
+   "group": "rountev",
+   "roles": {
+    "sadayappan": null,
+    "rountev": "last"
+   },
+   "cited_by": 4,
+   "pdf_source": null
+  },
+  {
+   "id": "W2786790754",
+   "split": "test",
+   "doi": "https://doi.org/10.1109/hipc.2017.00040",
+   "arxiv": null,
+   "title": "Characterization of Data Movement Requirements for Sparse Matrix Computations on GPUs",
+   "year": 2017,
+   "venue": "IEEE International Conference on High Performance Computing, Data, and Analytics",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 10,
+   "pdf_source": "https://par.nsf.gov/servlets/purl/10077632"
+  },
+  {
+   "id": "W4415249916",
+   "split": "test",
+   "doi": "https://doi.org/10.48550/arxiv.2506.10356",
+   "arxiv": "2506.10356",
+   "title": "Is Sparse Matrix Reordering Effective for Sparse Matrix-Vector Multiplication?",
+   "year": 2025,
+   "venue": "arXiv",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 1,
+   "pdf_source": null
+  },
+  {
+   "id": "W2070079053",
+   "split": "test",
+   "doi": "https://doi.org/10.1145/2676726.2677010",
+   "arxiv": "1411.2286",
+   "title": "On Characterizing the Data Access Complexity of Programs",
+   "year": 2015,
+   "venue": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL)",
+   "n_authors": 5,
+   "group": "sadayappan",
+   "roles": {
+    "sadayappan": "last",
+    "rountev": null
+   },
+   "cited_by": 38,
+   "pdf_source": null
+  },
+  {
+   "id": "W4321636621",
+   "split": "control",
+   "doi": "https://doi.org/10.1109/sc41404.2022.00042",
+   "arxiv": "2209.06979",
+   "title": "Efficient Quantized Sparse Matrix Operations on Tensor Cores",
+   "year": 2022,
+   "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",
+   "n_authors": 3,
+   "group": "control",
+   "roles": {},
+   "cited_by": 79,
+   "pdf_source": "https://arxiv.org/pdf/2209.06979"
+  },
+  {
+   "id": "W2152875769",
+   "split": "control",
+   "doi": "https://doi.org/10.1109/ipdps.2012.120",
+   "arxiv": null,
+   "title": "Scalable Critical-Path Based Performance Analysis",
+   "year": 2012,
+   "venue": "IEEE International Parallel and Distributed Processing Symposium (IPDPS)",
+   "n_authors": 5,
+   "group": "control",
+   "roles": {},
+   "cited_by": 76,
+   "pdf_source": "https://www.osti.gov/servlets/purl/1107288"
+  },
+  {
+   "id": "W2950034300",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/2858788.2688513",
+   "arxiv": "1409.2908",
+   "title": "A framework for practical parallel fast matrix multiplication",
+   "year": 2015,
+   "venue": "ACM SIGPLAN Notices",
+   "n_authors": 2,
+   "group": "control",
+   "roles": {},
+   "cited_by": 44,
+   "pdf_source": "https://arxiv.org/pdf/1409.2908"
+  },
+  {
+   "id": "W2951693483",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/3330345.3330372",
+   "arxiv": null,
+   "title": "Power efficient job scheduling by predicting the impact of processor manufacturing variability",
+   "year": 2019,
+   "venue": "International Conference on Supercomputing",
+   "n_authors": 6,
+   "group": "control",
+   "roles": {},
+   "cited_by": 41,
+   "pdf_source": "https://upcommons.upc.edu/bitstreams/de167e6e-e9a3-4369-895b-cd272298d645/download"
+  },
+  {
+   "id": "W3131868981",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/3437801.3441596",
+   "arxiv": null,
+   "title": "OrcGC: automatic lock-free memory reclamation",
+   "year": 2021,
+   "venue": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+   "n_authors": 3,
+   "group": "control",
+   "roles": {},
+   "cited_by": 27,
+   "pdf_source": "https://zenodo.org/records/7886712/files/OrcGC-zenodo.pdf"
+  },
+  {
+   "id": "W4403334425",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/3656019.3689611",
+   "arxiv": "2410.05534",
+   "title": "Optimizing Tensor Computation Graphs with Equality Saturation and Monte Carlo Tree Search",
+   "year": 2024,
+   "venue": "International Conference on Parallel Architectures and Compilation Techniques (PACT)",
+   "n_authors": 3,
+   "group": "control",
+   "roles": {},
+   "cited_by": 15,
+   "pdf_source": "https://arxiv.org/pdf/2410.05534"
+  },
+  {
+   "id": "W3159491805",
+   "split": "control",
+   "doi": "https://doi.org/10.1109/hipc50609.2020.00024",
+   "arxiv": null,
+   "title": "A Parallel and Scalable Framework for Insider Threat Detection",
+   "year": 2020,
+   "venue": "IEEE International Conference on High Performance Computing, Data, and Analytics",
+   "n_authors": 3,
+   "group": "control",
+   "roles": {},
+   "cited_by": 11,
+   "pdf_source": "https://hal.science/hal-04197467/document"
+  },
+  {
+   "id": "W4409585285",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/3730585",
+   "arxiv": "2502.21000",
+   "title": "LarQucut: A New Cutting and Mapping Approach for Large-sized Quantum Circuits in Distributed Quantum Computing (DQC) Environments",
+   "year": 2025,
+   "venue": "ACM Transactions on Architecture and Code Optimization",
+   "n_authors": 4,
+   "group": "control",
+   "roles": {},
+   "cited_by": 9,
+   "pdf_source": "https://arxiv.org/pdf/2502.21000"
+  },
+  {
+   "id": "W3119942021",
+   "split": "control",
+   "doi": "https://doi.org/10.1109/icse43902.2021.00100",
+   "arxiv": "2101.05362",
+   "title": "White-Box Analysis over Machine Learning: Modeling Performance of Configurable Systems",
+   "year": 2021,
+   "venue": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)",
+   "n_authors": 5,
+   "group": "control",
+   "roles": {},
+   "cited_by": 110,
+   "pdf_source": "https://arxiv.org/pdf/2101.05362"
+  },
+  {
+   "id": "W2963212260",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/3337821.3337853",
+   "arxiv": "1907.09575",
+   "title": "A 2D Parallel Triangle Counting Algorithm for Distributed-Memory Architectures",
+   "year": 2019,
+   "venue": "Proceedings of the International Conference on Parallel Processing",
+   "n_authors": 2,
+   "group": "control",
+   "roles": {},
+   "cited_by": 15,
+   "pdf_source": "https://arxiv.org/pdf/1907.09575"
+  },
+  {
+   "id": "W2963048143",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/3335149",
+   "arxiv": null,
+   "title": "Efficient Verification of Concurrent Systems Using Synchronisation Analysis and SAT/SMT Solving",
+   "year": 2019,
+   "venue": "ACM Transactions on Software Engineering and Methodology",
+   "n_authors": 3,
+   "group": "control",
+   "roles": {},
+   "cited_by": 10,
+   "pdf_source": "https://ora.ox.ac.uk/objects/uuid:25ccd99f-7cf5-45a8-9f00-deab1523eb01/files/m4e65b2cbde5c4a411acfd15373dcc2e4"
+  },
+  {
+   "id": "W4256041698",
+   "split": "control",
+   "doi": "https://doi.org/10.1145/2103656.2103717",
+   "arxiv": null,
+   "title": "Clarifying and compiling C/C++ concurrency: from C++11 to POWER",
+   "year": 2012,
+   "venue": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL)",
+   "n_authors": 5,
+   "group": "control",
+   "roles": {},
+   "cited_by": 120,
+   "pdf_source": "https://kar.kent.ac.uk/50268/1/popl079-batty.pdf"
+  }
+ ],
+ "missing_open_access": [
+  {
+   "openalex": "W2084414005",
+   "doi": "https://doi.org/10.1109/icsm.2010.5609588",
+   "title": "Understanding parallelism-inhibiting dependences in sequential Java programs",
+   "year": 2010
+  },
+  {
+   "openalex": "W4388667345",
+   "doi": "https://doi.org/10.1145/3581784.3607096",
+   "title": "Automatic Generation of Distributed-Memory Mappings for Tensor Computations",
+   "year": 2023
+  },
+  {
+   "openalex": "W2128249697",
+   "doi": "https://doi.org/10.1007/978-3-540-78791-4_9",
+   "title": "Automatic Transformations for Communication-Minimized Parallelization and Locality Optimization in the Polyhedral Model",
+   "year": 2008
+  },
+  {
+   "openalex": "W2083056254",
+   "doi": "https://doi.org/10.1145/1375527.1375562",
+   "title": "A compiler framework for optimization of affine loop nests for gpgpus",
+   "year": 2008
+  },
+  {
+   "openalex": "W2003798513",
+   "doi": "https://doi.org/10.1145/1250734.1250761",
+   "title": "Effective automatic parallelization of stencil computations",
+   "year": 2007
+  },
+  {
+   "openalex": "W2116963870",
+   "doi": "https://doi.org/10.1145/1345206.1345210",
+   "title": "Automatic data movement and computation mapping for multi-level parallel architectures with explicitly managed memories",
+   "year": 2008
+  },
+  {
+   "openalex": "W2936463352",
+   "doi": "https://doi.org/10.1109/ipdps.2019.00073",
+   "title": "On Optimizing Complex Stencils on GPUs",
+   "year": 2019
+  },
+  {
+   "openalex": "W2101285930",
+   "doi": "https://doi.org/10.1145/1504176.1504209",
+   "title": "Compiler-assisted dynamic scheduling for effective parallelization of loop nests on multicore processors",
+   "year": 2009
+  },
+  {
+   "openalex": "W2902566644",
+   "doi": "https://doi.org/10.1109/sc.2018.00049",
+   "title": "Associative Instruction Reordering to Alleviate Register Pressure",
+   "year": 2018
+  },
+  {
+   "openalex": "W1991338294",
+   "doi": "https://doi.org/10.1109/hipc.2011.6152742",
+   "title": "Dynamic selection of tile sizes",
+   "year": 2011
+  },
+  {
+   "openalex": "W3144611226",
+   "doi": "https://doi.org/10.1109/sc.2006.36",
+   "title": "Hypergraph Partitioning for Automatic Memory Hierarchy Management",
+   "year": 2006
+  },
+  {
+   "openalex": "W3146586678",
+   "doi": "https://doi.org/10.1109/sc.2008.5218880",
+   "title": "Global Trees: A framework for linked data structures on distributed memory parallel systems",
+   "year": 2008
+  },
+  {
+   "openalex": "W4239665676",
+   "doi": "https://doi.org/10.1109/ipdps.2006.1639577",
+   "title": "An extensible global address space framework with decoupled task and data abstractions",
+   "year": 2006
+  },
+  {
+   "openalex": "W4416146849",
+   "doi": "https://doi.org/10.1145/3712285.3759841",
+   "title": "FaSTCC: Fast Sparse Tensor Contractions on CPUs",
+   "year": 2025
+  },
+  {
+   "openalex": "W2137092336",
+   "doi": "https://doi.org/10.1109/ipdps.2007.370502",
+   "title": "A global address space framework for locality aware scheduling of block-sparse computations",
+   "year": 2007
+  },
+  {
+   "openalex": "W2185714220",
+   "doi": null,
+   "title": "A Compiler Framework for Optimization of Affine Loop Nests for General Purpose Computations on GPUs",
+   "year": 2015
+  },
+  {
+   "openalex": "W2154843497",
+   "doi": "https://doi.org/10.1145/1368088.1368110",
+   "title": "Precise memory leak detection for java software using container profiling",
+   "year": 2008
+  },
+  {
+   "openalex": "W2034761517",
+   "doi": "https://doi.org/10.1145/1375581.1375595",
+   "title": "A practical automatic polyhedral parallelizer and locality optimizer",
+   "year": 2008
+  },
+  {
+   "openalex": "W4246740707",
+   "doi": "https://doi.org/10.1109/cgo.2015.7054183",
+   "title": "Characterizing and enhancing global memory data coalescing on GPUs",
+   "year": 2015
+  },
+  {
+   "openalex": "W3121828480",
+   "doi": "https://doi.org/10.1109/sc41405.2020.00091",
+   "title": "Efficient Tiled Sparse Matrix Multiplication through Matrix Signatures",
+   "year": 2020
+  },
+  {
+   "openalex": "W2169304846",
+   "doi": "https://doi.org/10.1145/2001420.2001440",
+   "title": "Demand-driven context-sensitive alias analysis for Java",
+   "year": 2011
+  },
+  {
+   "openalex": "W2154078685",
+   "doi": "https://doi.org/10.1145/2304576.2304619",
+   "title": "High-performance code generation for stencil computations on GPU architectures",
+   "year": 2012
+  },
+  {
+   "openalex": "W2883170413",
+   "doi": "https://doi.org/10.1145/3197231.3197248",
+   "title": "ORLIS: obfuscation-resilient library detection for Android",
+   "year": 2018
+  },
+  {
+   "openalex": "W2779253217",
+   "doi": "https://doi.org/10.1145/3158120",
+   "title": "Analytical modeling of cache behavior for affine programs",
+   "year": 2017
+  },
+  {
+   "openalex": "W4399282407",
+   "doi": "https://doi.org/10.1145/3650200.3656626",
+   "title": "Accelerated Auto-Tuning of GPU Kernels for Tensor Computations",
+   "year": 2024
+  },
+  {
+   "openalex": "W2133638476",
+   "doi": "https://doi.org/10.1145/1806596.1806616",
+   "title": "Detecting inefficiently-used containers to avoid bloat",
+   "year": 2010
+  },
+  {
+   "openalex": "W1782174992",
+   "doi": "https://doi.org/10.1007/978-3-642-11970-5_14",
+   "title": "Automatic C-to-CUDA Code Generation for Affine Programs",
+   "year": 2010
+  },
+  {
+   "openalex": "W2038965378",
+   "doi": "https://doi.org/10.1109/issre.2013.6698894",
+   "title": "Systematic testing for resource leaks in Android applications",
+   "year": 2013
+  },
+  {
+   "openalex": "W2766910786",
+   "doi": "https://doi.org/10.1109/pact.2017.48",
+   "title": "MultiGraph: Efficient Graph Processing on GPUs",
+   "year": 2017
+  },
+  {
+   "openalex": "W2115787393",
+   "doi": "https://doi.org/10.1109/icse.2007.72",
+   "title": "Regression Test Selection for AspectJ Software",
+   "year": 2007
+  },
+  {
+   "openalex": "W2121546953",
+   "doi": "https://doi.org/10.1109/ipdps.2009.5161004",
+   "title": "Annotation-based empirical performance tuning using Orio",
+   "year": 2009
+  },
+  {
+   "openalex": "W2396077939",
+   "doi": "https://doi.org/10.1145/2896921.2896932",
+   "title": "Automated test generation for detection of leaks in Android applications",
+   "year": 2016
+  },
+  {
+   "openalex": "W2166622045",
+   "doi": "https://doi.org/10.1142/s0129626414410023",
+   "title": "The Relation Between Diamond Tiling and Hexagonal Tiling",
+   "year": 2014
+  },
+  {
+   "openalex": "W4237257431",
+   "doi": "https://doi.org/10.1145/1993498.1993530",
+   "title": "LeakChaser: helping programmers narrow down causes of memory leaks",
+   "year": 2011
+  },
+  {
+   "openalex": "W2734558754",
+   "doi": "https://doi.org/10.1109/mobilesoft.2017.18",
+   "title": "Who Changed You? Obfuscator Identification for Android",
+   "year": 2017
+  },
+  {
+   "openalex": "W2051334781",
+   "doi": "https://doi.org/10.1109/hipc.2013.6799109",
+   "title": "Accelerating Strassen-Winograd's matrix multiplication algorithm on GPUs",
+   "year": 2013
+  },
+  {
+   "openalex": "W3081111652",
+   "doi": "https://doi.org/10.1145/3394486.3403227",
+   "title": "ALO-NMF: Accelerated Locality-Optimized Non-negative Matrix Factorization",
+   "year": 2020
+  },
+  {
+   "openalex": "W2170586750",
+   "doi": "https://doi.org/10.1007/978-3-540-31984-9_22",
+   "title": "Coverage Criteria for Testing of Object Interactions in Sequence Diagrams",
+   "year": 2005
+  },
+  {
+   "openalex": "W2169828639",
+   "doi": "https://doi.org/10.1109/ipdps.2012.117",
+   "title": "PARDA: A Fast Parallel Reuse Distance Analysis Algorithm",
+   "year": 2012
+  },
+  {
+   "openalex": "W4250242281",
+   "doi": "https://doi.org/10.1145/2581122.2544159",
+   "title": "Static Reference Analysis for GUI Objects in Android Software",
+   "year": 2014
+  },
+  {
+   "openalex": "W2278840053",
+   "doi": "https://doi.org/10.1145/2892208.2892219",
+   "title": "Register allocation and promotion through combined instruction scheduling and loop unrolling",
+   "year": 2016
+  },
+  {
+   "openalex": "W1618316727",
+   "doi": "https://doi.org/10.1007/11688839_2",
+   "title": "Interprocedural Dataflow Analysis in the Presence of Large Libraries",
+   "year": 2006
+  },
+  {
+   "openalex": "W2296725054",
+   "doi": "https://doi.org/10.1145/2892208.2892218",
+   "title": "Static detection of energy defect patterns in Android applications",
+   "year": 2016
+  },
+  {
+   "openalex": "W2588313843",
+   "doi": "https://doi.org/10.1145/3038228.3038240",
+   "title": "Parallel CCD++ on GPU for Matrix Factorization",
+   "year": 2017
+  },
+  {
+   "openalex": "W7133190161",
+   "doi": "https://doi.org/10.1145/3789514.3792047",
+   "title": "Neural Architecture Search for Latency Constrained DNNs",
+   "year": 2026
+  },
+  {
+   "openalex": "W2064400234",
+   "doi": "https://doi.org/10.1145/1390630.1390658",
+   "title": "Merging equivalent contexts for scalable heap-cloning-based context-sensitive points-to analysis",
+   "year": 2008
+  },
+  {
+   "openalex": "W2064441385",
+   "doi": "https://doi.org/10.1145/2086696.2086729",
+   "title": "Using machine learning to improve automatic vectorization",
+   "year": 2012
+  },
+  {
+   "openalex": "W2157579724",
+   "doi": "https://doi.org/10.1145/2491509.2491511",
+   "title": "Precise memory leak detection for java software using container profiling",
+   "year": 2013
+  },
+  {
+   "openalex": "W2046849215",
+   "doi": "https://doi.org/10.1109/ccgrid.2014.114",
+   "title": "Modeling and Optimizing Large-Scale Wide-Area Data Transfers",
+   "year": 2014
+  },
+  {
+   "openalex": "W7160896353",
+   "doi": "https://doi.org/10.1145/3815112",
+   "title": "Analytical Modeling of Set-Associative Caches for Optimizing Tensor Operations",
+   "year": 2026
+  },
+  {
+   "openalex": "W2035662009",
+   "doi": "https://doi.org/10.1109/vissof.2005.1684295",
+   "title": "Interactive Exploration of UML Sequence Diagrams",
+   "year": 2005
+  },
+  {
+   "openalex": "W2123286830",
+   "doi": "https://doi.org/10.1109/ipdps.2010.5470459",
+   "title": "DynTile: Parametric tiled loop generation for parallel execution on multicore processors",
+   "year": 2010
+  },
+  {
+   "openalex": "W1973913856",
+   "doi": "https://doi.org/10.1145/2544137.2544151",
+   "title": "LeakChecker: Practical Static Memory Leak Detection for Managed Languages",
+   "year": 2014
+  },
+  {
+   "openalex": "W2088262188",
+   "doi": "https://doi.org/10.1109/icde.2013.6544868",
+   "title": "Stratification driven placement of complex data: A framework for distributed data analytics",
+   "year": 2013
+  },
+  {
+   "openalex": "W2103282117",
+   "doi": "https://doi.org/10.1145/1062455.1062510",
+   "title": "Object naming analysis for reverse-engineered sequence diagrams",
+   "year": 2005
+  },
+  {
+   "openalex": "W1602331783",
+   "doi": "https://doi.org/10.1007/978-3-540-71035-6_5",
+   "title": "Moldable Parallel Job Scheduling Using Job Efficiency: An Iterative Approach",
+   "year": 2007
+  },
+  {
+   "openalex": "W2486032082",
+   "doi": "https://doi.org/10.1145/2931021.2931026",
+   "title": "On the unsoundness of static analysis for Android GUIs",
+   "year": 2016
+  },
+  {
+   "openalex": "W257601016",
+   "doi": "https://doi.org/10.1007/978-3-319-09967-5_8",
+   "title": "Parametric GPU Code Generation for Affine Loop Programs",
+   "year": 2014
+  },
+  {
+   "openalex": "W3140236668",
+   "doi": "https://doi.org/10.1109/icse.2012.6227199",
+   "title": "Uncovering performance problems in Java applications with reference propagation profiling",
+   "year": 2012
+  },
+  {
+   "openalex": "W2091908315",
+   "doi": "https://doi.org/10.1145/2159430.2159436",
+   "title": "High-performance sparse matrix-vector multiplication on GPUs for structured grid computations",
+   "year": 2012
+  },
+  {
+   "openalex": "W2504384057",
+   "doi": "https://doi.org/10.1145/2897073.2897097",
+   "title": "Profiling the responsiveness of Android applications via automated resource amplification",
+   "year": 2016
+  },
+  {
+   "openalex": "W2141492739",
+   "doi": "https://doi.org/10.1145/2594291.2594298",
+   "title": "Compiler-assisted detection of transient memory errors",
+   "year": 2014
+  },
+  {
+   "openalex": "W2217820795",
+   "doi": "https://doi.org/10.1007/978-3-642-31057-7_32",
+   "title": "Static Detection of Loop-Invariant Data Structures",
+   "year": 2012
+  },
+  {
+   "openalex": "W1484736291",
+   "doi": "https://doi.org/10.1007/11605300_12",
+   "title": "Unfairness Metrics for Space-Sharing Parallel Job Schedulers",
+   "year": 2005
+  },
+  {
+   "openalex": "W2617421253",
+   "doi": "https://doi.org/10.1109/icse.2017.39",
+   "title": "Analysis and Testing of Notifications in Android Wear Applications",
+   "year": 2017
+  },
+  {
+   "openalex": "W2013379921",
+   "doi": "https://doi.org/10.1109/ipdpsw.2013.268",
+   "title": "A Compiler Analysis to Determine Useful Cache Size for Energy Efficiency",
+   "year": 2013
+  },
+  {
+   "openalex": "W4251169133",
+   "doi": "https://doi.org/10.1145/1108792.1108816",
+   "title": "Static control-flow analysis for reverse engineering of UML sequence diagrams",
+   "year": 2005
+  },
+  {
+   "openalex": "W1970008223",
+   "doi": "https://doi.org/10.1145/1229428.1229446",
+   "title": "Automatic mapping of nested loops to FPGAS",
+   "year": 2007
+  },
+  {
+   "openalex": "W2810072569",
+   "doi": "https://doi.org/10.1145/3194733.3194734",
+   "title": "S entinel: generating GUI tests for Android sensor leaks",
+   "year": 2018
+  },
+  {
+   "openalex": "W1483662861",
+   "doi": "https://doi.org/10.1109/icppw.2014.64",
+   "title": "PWCET: Power-Aware Worst Case Execution Time Analysis",
+   "year": 2014
+  },
+  {
+   "openalex": "W2129509704",
+   "doi": "https://doi.org/10.1007/s10515-009-0049-9",
+   "title": "Improving static resolution of dynamic class loading in Java using dynamically gathered environment information",
+   "year": 2009
+  },
+  {
+   "openalex": "W2898819518",
+   "doi": "https://doi.org/10.1145/3236024.3236073",
+   "title": "Detection of energy inefficiencies in Android wear watch faces",
+   "year": 2018
+  },
+  {
+   "openalex": "W2584211529",
+   "doi": "https://doi.org/10.1109/hipc.2016.047",
+   "title": "Compiler Support for Software Cache Coherence",
+   "year": 2016
+  },
+  {
+   "openalex": "W2137786709",
+   "doi": "https://doi.org/10.1145/1353482.1353488",
+   "title": "AJANA: a general framework for source-code-level interprocedural dataflow analysis of AspectJ software",
+   "year": 2008
+  },
+  {
+   "openalex": "W2038945443",
+   "doi": "https://doi.org/10.1145/1152154.1152190",
+   "title": "Combining analytical and empirical approaches in tuning matrix transposition",
+   "year": 2006
+  },
+  {
+   "openalex": "W2551957888",
+   "doi": null,
+   "title": "On Recovering Multi-Dimensional Arrays in Polly",
+   "year": 2015
+  },
+  {
+   "openalex": "W2120695061",
+   "doi": "https://doi.org/10.1109/icsm.2007.4362635",
+   "title": "Automated Refactoring of Legacy Java Software to Enumerated Types",
+   "year": 2007
+  },
+  {
+   "openalex": "W2027136981",
+   "doi": "https://doi.org/10.1007/bfb0038665",
+   "title": "Communication-free hyperplane partitioning of nested loops",
+   "year": 2006
+  },
+  {
+   "openalex": "W2900447675",
+   "doi": "https://doi.org/10.1145/3278142.3278148",
+   "title": "Differentially-private software analytics for mobile apps: opportunities and challenges",
+   "year": 2018
+  },
+  {
+   "openalex": "W1969392714",
+   "doi": "https://doi.org/10.1177/1094342013493939",
+   "title": "Adaptive parallel tiled code generation and accelerated auto-tuning",
+   "year": 2013
+  },
+  {
+   "openalex": "W2074959961",
+   "doi": "https://doi.org/10.1145/2259051.2259053",
+   "title": "Rethinking Soot for summary-based whole-program analysis",
+   "year": 2012
+  },
+  {
+   "openalex": "W1548926371",
+   "doi": "https://doi.org/10.1109/hpdc.2005.1520949",
+   "title": "Assessment and enhancement of meta-schedulers for multi-site job sharing",
+   "year": 2005
+  },
+  {
+   "openalex": "W4240601173",
+   "doi": "https://doi.org/10.1109/icse.2015.31",
+   "title": "Static Control-Flow Analysis of User-Driven Callbacks in Android Applications",
+   "year": 2015
+  },
+  {
+   "openalex": "W2015142963",
+   "doi": "https://doi.org/10.1109/bigdata.2014.7004369",
+   "title": "Global graphs: A middleware for large scale graph processing",
+   "year": 2014
+  },
+  {
+   "openalex": "W2143874387",
+   "doi": "https://doi.org/10.1109/tse.2006.93",
+   "title": "Static Analysis of Object References in RMI-Based Java Software",
+   "year": 2006
+  },
+  {
+   "openalex": "W1560796252",
+   "doi": "https://doi.org/10.1109/clustr.2004.1392599",
+   "title": "On fairness in distributed job scheduling across multiple sites",
+   "year": 2005
+  },
+  {
+   "openalex": "W2242463216",
+   "doi": "https://doi.org/10.1109/ase.2015.76",
+   "title": "Static Window Transition Graphs for Android (T)",
+   "year": 2015
+  },
+  {
+   "openalex": "W1654114874",
+   "doi": "https://doi.org/10.1109/ipdpsw.2015.134",
+   "title": "A Roofline-Based Performance Estimator for Distributed Matrix-Multiply on Intel CnC",
+   "year": 2015
+  },
+  {
+   "openalex": "W2081033441",
+   "doi": "https://doi.org/10.1007/11424529_6",
+   "title": "Component-Level Dataflow Analysis",
+   "year": 2005
+  },
+  {
+   "openalex": "W1550521231",
+   "doi": "https://doi.org/10.1109/sc.2005.35",
+   "title": "Integrated Loop Optimizations for Data Locality Enhancement of Tensor Contraction Expressions",
+   "year": 2005
+  },
+  {
+   "openalex": "W1567331483",
+   "doi": "https://doi.org/10.1109/icppw.2014.41",
+   "title": "Checksumming Strategies for Data in Volatile Memories",
+   "year": 2014
+  },
+  {
+   "openalex": "W2043976729",
+   "doi": "https://doi.org/10.1109/scam.2011.20",
+   "title": "Assumption Hierarchy for a CHA Call Graph Construction Algorithm",
+   "year": 2011
+  },
+  {
+   "openalex": "W2122475725",
+   "doi": "https://doi.org/10.1109/ipdps.2001.925159",
+   "title": "Performance benefits of NIC-based barrier on myrinet/GM",
+   "year": 2005
+  },
+  {
+   "openalex": "W2008106830",
+   "doi": "https://doi.org/10.1145/2660252.2662138",
+   "title": "WOSC 2014: second workshop on optimizing stencil computations",
+   "year": 2014
+  },
+  {
+   "openalex": "W2144459403",
+   "doi": "https://doi.org/10.1145/1117696.1117698",
+   "title": "Building a whole-program type analysis in Eclipse",
+   "year": 2005
+  },
+  {
+   "openalex": "W2113514701",
+   "doi": "https://doi.org/10.1109/dmcc.1990.556321",
+   "title": "Nested Loop Tiling for Distributed Memory Machines",
+   "year": 2005
+  },
+  {
+   "openalex": "W2786326927",
+   "doi": "https://doi.org/10.1109/hipcw.2017.00013",
+   "title": "Parallel LDA with Over-Decomposition",
+   "year": 2017
+  },
+  {
+   "openalex": "W2150204170",
+   "doi": "https://doi.org/10.1109/woda.2007.6",
+   "title": "Identifying Data Transfer Objects in EJB Applications",
+   "year": 2007
+  },
+  {
+   "openalex": "W2332864379",
+   "doi": null,
+   "title": "Effective automatic parallelization and locality optimization using the polyhedral model",
+   "year": 2008
+  },
+  {
+   "openalex": "W564377318",
+   "doi": "https://doi.org/10.1115/imece2014-36084",
+   "title": "Prediction of Non-Equilibrium Heat Conduction Using Parallel Computation of the Phonon Boltzmann Transport Equation",
+   "year": 2014
+  },
+  {
+   "openalex": "W2121174023",
+   "doi": "https://doi.org/10.1109/scam.2006.12",
+   "title": "Estimating the Run-Time Progress of a Call Graph Construction Algorithm53-62",
+   "year": 2006
+  },
+  {
+   "openalex": "W3141428680",
+   "doi": "https://doi.org/10.1109/ipdps.2006.1639717",
+   "title": "Memory minimization for tensor contractions using integer linear programming",
+   "year": 2006
+  },
+  {
+   "openalex": "W1988874658",
+   "doi": "https://doi.org/10.1145/1118537.1123066",
+   "title": "A specification-based approach to reasoning about pointers",
+   "year": 2005
+  },
+  {
+   "openalex": "W2127386199",
+   "doi": "https://doi.org/10.1109/dmcc.1991.633122",
+   "title": "Access based data decomposition fam distributed memory machines",
+   "year": 2005
+  },
+  {
+   "openalex": "W2087507944",
+   "doi": "https://doi.org/10.1109/sc.2014.69",
+   "title": "Fast Sparse Matrix-Vector Multiplication on GPUs for Graph Applications",
+   "year": 2014
+  },
+  {
+   "openalex": "W2099289231",
+   "doi": "https://doi.org/10.1145/2338966.2336805",
+   "title": "Dynamic analysis of inefficiently-used containers",
+   "year": 2012
+  },
+  {
+   "openalex": "W2148240348",
+   "doi": "https://doi.org/10.1109/icpp.2007.16",
+   "title": "Analyzing and Minimizing the Impact of Opportunity Cost in QoS-aware Job Scheduling",
+   "year": 2007
+  },
+  {
+   "openalex": "W2151764765",
+   "doi": "https://doi.org/10.1145/2464996.2467268",
+   "title": "A stencil compiler for short-vector SIMD architectures",
+   "year": 2013
+  },
+  {
+   "openalex": "W1991595793",
+   "doi": "https://doi.org/10.1145/1188835.1188844",
+   "title": "Generating run-time progress reports for a points-to analysis in Eclipse",
+   "year": 2006
+  },
+  {
+   "openalex": "W1583571981",
+   "doi": "https://doi.org/10.1007/11602569_29",
+   "title": "Data and Computation Abstractions for Dynamic and Irregular Computations",
+   "year": 2005
+  },
+  {
+   "openalex": "W2091883426",
+   "doi": "https://doi.org/10.1145/2751205.2751244",
+   "title": "Automatic Selection of Sparse Matrix Representation on GPUs",
+   "year": 2015
+  },
+  {
+   "openalex": "W2495534006",
+   "doi": null,
+   "title": "Static analyses for java in the presence of distributed components and large libraries",
+   "year": 2007
+  },
+  {
+   "openalex": "W2171582069",
+   "doi": "https://doi.org/10.1109/ipdps.2005.134",
+   "title": "Cache Miss Characterization and Data Locality Optimization for Imperfectly Nested Loops on Shared Memory Multiprocessors",
+   "year": 2005
+  },
+  {
+   "openalex": "W1991009705",
+   "doi": "https://doi.org/10.1145/2491956.2462187",
+   "title": "When polyhedral transformations meet SIMD code generation",
+   "year": 2013
+  },
+  {
+   "openalex": "W2000797497",
+   "doi": "https://doi.org/10.1145/1390630.1390671",
+   "title": "WODA 2008: the sixth international workshop on dynamic analysis",
+   "year": 2008
+  },
+  {
+   "openalex": "W4242429883",
+   "doi": "https://doi.org/10.1109/icppw.2004.1328066",
+   "title": "Applying MPI derived datatypes to the NAS benchmarks: A case study",
+   "year": 2005
+  },
+  {
+   "openalex": "W2272202644",
+   "doi": null,
+   "title": "Analyzing large-scale object-oriented software to find and remove runtime bloat",
+   "year": 2011
+  },
+  {
+   "openalex": "W2161362700",
+   "doi": "https://doi.org/10.1109/dmcc.1991.633157",
+   "title": "A Parallel Approach To Solving a 3-D Finite Element Problem on a Distributed Memory MIMD Machine",
+   "year": 2005
+  },
+  {
+   "openalex": "W2465107960",
+   "doi": null,
+   "title": "Improving the static resolution of dynamic java features",
+   "year": 2009
+  },
+  {
+   "openalex": "W2416365124",
+   "doi": null,
+   "title": "A high productivity framework for parallel data intensive computing in matlab",
+   "year": 2009
+  },
+  {
+   "openalex": "W2887822915",
+   "doi": "https://doi.org/10.1109/ipdpsw.2018.00164",
+   "title": "Effective Machine Learning Based Format Selection and Performance Modeling for SpMV on GPUs",
+   "year": 2018
+  },
+  {
+   "openalex": "W3140544810",
+   "doi": "https://doi.org/10.1109/ipdps.2006.1639719",
+   "title": "An approach to locality-conscious load balancing and transparent memory hierarchy management with a global-address-space parallel programming model",
+   "year": 2006
+  },
+  {
+   "openalex": "W2089820492",
+   "doi": "https://doi.org/10.1109/sc.companion.2012.165",
+   "title": "GADBMS: A Framework for Scalable Array Analytics",
+   "year": 2012
+  },
+  {
+   "openalex": "W2912064332",
+   "doi": "https://doi.org/10.1109/hipc.2018.00013",
+   "title": "Sampled Dense Matrix Multiplication for High-Performance Machine Learning",
+   "year": 2018
+  },
+  {
+   "openalex": "W2201064899",
+   "doi": null,
+   "title": "Compile-time and run-time optimizations for enhancing locality and parallelism on multi-core and many-core systems",
+   "year": 2009
+  },
+  {
+   "openalex": "W2222490681",
+   "doi": null,
+   "title": "Efficient run-time support for global view programming of linked data structures on distributed memory parallel systems",
+   "year": 2010
+  },
+  {
+   "openalex": "W2061014792",
+   "doi": "https://doi.org/10.1145/2503210.2503290",
+   "title": "A framework for load balancing of tensor contraction expressions via dynamic task partitioning",
+   "year": 2013
+  },
+  {
+   "openalex": "W2228875006",
+   "doi": null,
+   "title": "Automatic code generation for stencil computations on gpu architectures",
+   "year": 2012
+  },
+  {
+   "openalex": "W2293427734",
+   "doi": "https://doi.org/10.1145/2914770.2837656",
+   "title": "PolyCheck: dynamic verification of iteration space transformations on affine programs",
+   "year": 2016
+  },
+  {
+   "openalex": "W2268718233",
+   "doi": null,
+   "title": "Qos in parallel job scheduling",
+   "year": 2008
+  },
+  {
+   "openalex": "W2034692228",
+   "doi": "https://doi.org/10.1109/sc.2014.36",
+   "title": "A Communication-Optimal Framework for Contracting Distributed Tensors",
+   "year": 2014
+  },
+  {
+   "openalex": "W2291474020",
+   "doi": null,
+   "title": "Data layout optimization techniques for modern and emerging architectures",
+   "year": 2009
+  },
+  {
+   "openalex": "W2315715336",
+   "doi": "https://doi.org/10.1145/2884045.2884047",
+   "title": "Effective resource management for enhancing performance of 2D and 3D stencils on GPUs",
+   "year": 2016
+  },
+  {
+   "openalex": "W2339997588",
+   "doi": null,
+   "title": "Integrated compiler optimizations for tensor contractions",
+   "year": 2008
+  },
+  {
+   "openalex": "W2618168961",
+   "doi": "https://doi.org/10.1145/3079079.3079106",
+   "title": "On improving performance of sparse matrix-matrix multiplication on GPUs",
+   "year": 2017
+  },
+  {
+   "openalex": "W2416942067",
+   "doi": null,
+   "title": "A data-locality aware mapping and scheduling framework for data-intensive computing",
+   "year": 2008
+  },
+  {
+   "openalex": "W95759710",
+   "doi": null,
+   "title": "Languages and Compilers for Parallel Computing : 18th International Workshop, LCPC 2005, Hawthorne, NY, USA, October 20-22, 2005 : revised selected papers",
+   "year": 2006
+  },
+  {
+   "openalex": "W1589103334",
+   "doi": "https://doi.org/10.1109/hipc.2014.7116888",
+   "title": "A fast implementation of MLR-MCL algorithm on multi-core processors",
+   "year": 2014
+  },
+  {
+   "openalex": "W2160609361",
+   "doi": "https://doi.org/10.1109/hpca.2008.4658653",
+   "title": "Gaining insights into multicore cache partitioning: Bridging the gap between simulation and real systems",
+   "year": 2008
+  },
+  {
+   "openalex": "W2024017047",
+   "doi": "https://doi.org/10.1145/2726935.2726941",
+   "title": "Characterizing dataset dependence for sparse matrix-vector multiplication on GPUs",
+   "year": 2015
+  },
+  {
+   "openalex": "W2165499617",
+   "doi": "https://doi.org/10.1109/icpp.2008.44",
+   "title": "Scioto: A Framework for Global-View Task Parallelism",
+   "year": 2008
+  },
+  {
+   "openalex": "W2260824752",
+   "doi": "https://doi.org/10.1002/cpe.3747",
+   "title": "Work stealing for GPU‐accelerated parallel programs in a global address space framework",
+   "year": 2016
+  },
+  {
+   "openalex": "W2172191698",
+   "doi": "https://doi.org/10.1145/1772954.1772983",
+   "title": "Parameterized tiling revisited",
+   "year": 2010
+  },
+  {
+   "openalex": "W2580458779",
+   "doi": "https://doi.org/10.1145/3018743.3018771",
+   "title": "Optimizing the Four-Index Integral Transform Using Data Movement Lower Bounds Analysis",
+   "year": 2017
+  },
+  {
+   "openalex": "W2135056392",
+   "doi": "https://doi.org/10.1109/pact.2009.35",
+   "title": "Soft-OLP: Improving Hardware Cache Performance through Software-Controlled Object-Level Partitioning",
+   "year": 2009
+  },
+  {
+   "openalex": "W2808096987",
+   "doi": "https://doi.org/10.1007/978-3-319-93701-4_20",
+   "title": "Parallel Latent Dirichlet Allocation on GPUs",
+   "year": 2018
+  },
+  {
+   "openalex": "W4254861230",
+   "doi": "https://doi.org/10.1109/ipdps.2006.1639347",
+   "title": "Parallel FPGA-based all-pairs shortest-paths in a directed graph",
+   "year": 2006
+  },
+  {
+   "openalex": "W2545980140",
+   "doi": "https://doi.org/10.1109/icpp.2014.35",
+   "title": "CAST: Contraction Algorithm for Symmetric Tensors",
+   "year": 2014
+  },
+  {
+   "openalex": "W4240263428",
+   "doi": "https://doi.org/10.1109/cgo.2011.5764680",
+   "title": "Predictive modeling in a polyhedral optimization space",
+   "year": 2011
+  },
+  {
+   "openalex": "W2127639767",
+   "doi": "https://doi.org/10.1145/1654059.1654074",
+   "title": "Enabling software management for multicore caches with a lightweight hardware support",
+   "year": 2009
+  },
+  {
+   "openalex": "W2990568924",
+   "doi": "https://doi.org/10.1007/978-3-030-35225-7_6",
+   "title": "Efficient Cache Simulation for Affine Computations",
+   "year": 2019
+  },
+  {
+   "openalex": "W2171197783",
+   "doi": "https://doi.org/10.1145/1362622.1362659",
+   "title": "Integrating parallel file systems with object-based storage devices",
+   "year": 2007
+  },
+  {
+   "openalex": "W2018225658",
+   "doi": "https://doi.org/10.1016/j.cl.2010.09.003",
+   "title": "Memory-optimal evaluation of expression trees involving large objects",
+   "year": 2010
+  },
+  {
+   "openalex": "W2062486660",
+   "doi": "https://doi.org/10.1504/ijhpcn.2005.008032",
+   "title": "Selective preemption strategies for parallel job scheduling",
+   "year": 2005
+  },
+  {
+   "openalex": "W2001430086",
+   "doi": "https://doi.org/10.1109/clustr.2008.4663769",
+   "title": "An OSD-based approach to managing directory operations in parallel file systems",
+   "year": 2008
+  },
+  {
+   "openalex": "W2090507910",
+   "doi": "https://doi.org/10.1016/j.procs.2012.04.044",
+   "title": "Effective Utilization of Tensor Symmetry in Operation Optimization of Tensor Contraction Expressions",
+   "year": 2012
+  },
+  {
+   "openalex": "W2048275941",
+   "doi": "https://doi.org/10.1109/pact.2011.59",
+   "title": "StVEC: A Vector Instruction Extension for High Performance Stencil Computation",
+   "year": 2011
+  },
+  {
+   "openalex": "W2155376207",
+   "doi": "https://doi.org/10.1109/pdsw.2008.4811892",
+   "title": "Revisiting the metadata architecture of parallel file systems",
+   "year": 2008
+  },
+  {
+   "openalex": "W2025801408",
+   "doi": "https://doi.org/10.1109/hipc.2012.6507509",
+   "title": "A global address space approach to automated data management for parallel Quantum Monte Carlo applications",
+   "year": 2012
+  },
+  {
+   "openalex": "W1484190925",
+   "doi": "https://doi.org/10.1007/978-3-642-23397-5_34",
+   "title": "Application-Specific Fault Tolerance via Data Access Characterization",
+   "year": 2011
+  },
+  {
+   "openalex": "W1529362755",
+   "doi": "https://doi.org/10.1007/11532378_7",
+   "title": "Empirical Performance-Model Driven Data Layout Optimization",
+   "year": 2005
+  },
+  {
+   "openalex": "W2090977875",
+   "doi": "https://doi.org/10.1109/clustr.2007.4629215",
+   "title": "Non-collective parallel I/O for global address space programming models",
+   "year": 2007
+  },
+  {
+   "openalex": "W1506364729",
+   "doi": "https://doi.org/10.1007/978-3-540-69384-0_6",
+   "title": "Integrated Data and Task Management for Scientific Applications",
+   "year": 2008
+  },
+  {
+   "openalex": "W3146650317",
+   "doi": null,
+   "title": "2008 IEEE International Conference on Cluster Computing",
+   "year": 2008
+  }
+ ]
+}

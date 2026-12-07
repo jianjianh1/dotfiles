@@ -1,0 +1,72 @@
+{
+ "area": "High-performance computing: parallel I/O and out-of-core disk array layout transformation",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "The discussion that follows considers a matrix having n dimensions, with dimensions < d , . . . , d >.",
+   "source": "P1"
+  },
+  {
+   "text": "The target matrix keeps the same dimension ordering as the source matrix.",
+   "source": "P1"
+  },
+  {
+   "text": "Each write into the target disk array stores one target brick.",
+   "source": "P1"
+  },
+  {
+   "text": "The task of changing the layout of a disk array is formulated as an optimization problem over I/O.",
+   "source": "P1"
+  },
+  {
+   "text": "This section presents the algorithm that produces the multi-pass solution.",
+   "source": "P1"
+  },
+  {
+   "text": "The source matrix is partitioned into bricks of shape < s , . . . , s >.",
+   "source": "P1"
+  },
+  {
+   "text": "The objective is to minimize the overall I/O cost.",
+   "source": "P1"
+  },
+  {
+   "text": "DRA commonly employs bricks of roughly 1 Mbyte in size.",
+   "source": "P1"
+  },
+  {
+   "text": "The minimization is constrained by how much physical memory is available.",
+   "source": "P1"
+  },
+  {
+   "text": "Each read on the source disk array is assumed to fetch one source brick.",
+   "source": "P1"
+  },
+  {
+   "text": "The target matrix is partitioned into bricks of shape < t , . . . , t >.",
+   "source": "P1"
+  },
+  {
+   "text": "This section presents the cost model.",
+   "source": "P1"
+  },
+  {
+   "text": "Bricks of both the source and the target are assumed big enough that reading them from disk and writing them to disk is efficient.",
+   "source": "P1"
+  }
+ ],
+ "task": "dev-05",
+ "paper": "W1963662424",
+ "kind": "approach_overview",
+ "unit_hash": "e0d17a5d96ec6699",
+ "target_words": 150,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

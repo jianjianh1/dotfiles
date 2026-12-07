@@ -1,0 +1,83 @@
+{
+ "area": "High-performance computing: sparse tensor decomposition (sparse CPD) and MTTKRP optimization",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "Canonical Polyadic Decomposition (CPD) is one example of sparse tensor decomposition.",
+   "source": "P1"
+  },
+  {
+   "text": "Sparse CPD needs a specific set of MTTKRP operations.",
+   "source": "P1"
+  },
+  {
+   "text": "One dimension of the design space is whether intermediate (partial) MTTKRP results are stored.",
+   "source": "P1"
+  },
+  {
+   "text": "Earlier research on sparse CPD aimed to reduce how many high-level operators are used.",
+   "source": "P1"
+  },
+  {
+   "text": "The proposed load-balancing approach allows greater degrees of parallelization.",
+   "source": "P1"
+  },
+  {
+   "text": "The MTTKRP operations needed for sparse CPD share sub-computations with one another.",
+   "source": "P1"
+  },
+  {
+   "text": "MTTKRP refers to multiplying a matricized tensor by a Khatri Rao product.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper studies a design space for sparse CPD computation.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper also introduces a fine-grained approach to load balancing.",
+   "source": "P1"
+  },
+  {
+   "text": "Another dimension of the design space is the choice among various mode permutations.",
+   "source": "P1"
+  },
+  {
+   "text": "Many existing approaches factor out and reuse these shared sub-expressions.",
+   "source": "P1"
+  },
+  {
+   "text": "Most of the computation in sparse tensor decomposition is spent on a group of MTTKRP operations.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper builds a model of the overall amount of data transferred between the computation and memory, in both directions.",
+   "source": "P1"
+  },
+  {
+   "text": "Sparse tensor decomposition is a central operation in machine learning and in data analytics.",
+   "source": "P1"
+  }
+ ],
+ "task": "dev-11",
+ "paper": "W4285609561",
+ "kind": "abstract",
+ "unit_hash": "9aba0b8f1a921978",
+ "target_words": 120,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": [
+    "copies passage wording: matricized tensor times khatri rao product operations the; mttkrp matricized tensor times khatri rao product operations; of mttkrp matricized tensor times khatri rao product",
+    "unsupported facts: [10]"
+   ]
+  },
+  {
+   "attempt": 2,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

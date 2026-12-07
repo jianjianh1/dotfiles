@@ -1,0 +1,86 @@
+{
+ "area": "Distributed multi-GPU training of graph neural networks (GNNs)",
+ "placeholders": {
+  "SYS-A": "RDM"
+ },
+ "citations": {},
+ "facts": [
+  {
+   "text": "Table VII condenses the performance results shown in Fig. 8-11.",
+   "source": "P2"
+  },
+  {
+   "text": "For OGB-Products and Reddit, SYS-A outperforms DGCL on 4 GPUs and on 8 GPUs.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A's speedup relative to CAGNET is 2× or more in every case.",
+   "source": "P2"
+  },
+  {
+   "text": "SYS-A scales better because its total inter-GPU communication volume stays fixed regardless of GPU count.",
+   "source": "P1"
+  },
+  {
+   "text": "The cases span hidden feature sizes of 128 and 256.",
+   "source": "P2"
+  },
+  {
+   "text": "The summary metric in Table VII is the geometric mean, taken over all datasets, of SYS-A's speedup relative to CAGNET and relative to DGCL.",
+   "source": "P2"
+  },
+  {
+   "text": "SYS-A's advantage over DGCL is most pronounced on 8 GPUs.",
+   "source": "P1"
+  },
+  {
+   "text": "For CAGNET and DGCL, the amount of data moved grows as GPU count rises.",
+   "source": "P1"
+  },
+  {
+   "text": "Overall, SYS-A's throughput is substantially higher than that of DGCL.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A's throughput advantage over CAGNET holds for every GPU configuration tested.",
+   "source": "P1"
+  },
+  {
+   "text": "The cases span both a 2-layer and a 3-layer network.",
+   "source": "P2"
+  },
+  {
+   "text": "SYS-A delivers greater training throughput than CAGNET on every dataset.",
+   "source": "P1"
+  },
+  {
+   "text": "For a few cases, no CAGNET results exist because CAGNET exhausted available memory.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A scales far better than the baselines as GPU count grows.",
+   "source": "P1"
+  },
+  {
+   "text": "On 2 GPUs, DGCL outperforms SYS-A for two benchmarks: OGB-Products and Reddit.",
+   "source": "P1"
+  },
+  {
+   "text": "The cases span GPU counts of 2, 4, and 8.",
+   "source": "P2"
+  }
+ ],
+ "task": "dev-04",
+ "paper": "W4384705369",
+ "kind": "eval_results",
+ "unit_hash": "8b816549490ca73a",
+ "target_words": 150,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

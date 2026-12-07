@@ -1,0 +1,76 @@
+{
+ "area": "I/O complexity and static analysis of data-movement lower bounds for affine loop programs",
+ "placeholders": {},
+ "citations": {},
+ "facts": [
+  {
+   "text": "Another contribution is static program analysis used to characterize lower bounds.",
+   "source": "P3"
+  },
+  {
+   "text": "With this adaptation, I/O lower bounds of composite CDAGs can be effectively built by composing bounds derived for the component CDAGs.",
+   "source": "P2"
+  },
+  {
+   "text": "The paper adapts the pebble game of Hong & Kung, which is defined over CDAGs.",
+   "source": "P2"
+  },
+  {
+   "text": "The paper develops an approach that analyzes lower bounds on data access asymptotically and parametrically.",
+   "source": "P3"
+  },
+  {
+   "text": "The adaptation adds a restriction under which recomputation is not allowed.",
+   "source": "P2"
+  },
+  {
+   "text": "The approach targets arbitrary affine loop programs.",
+   "source": "P3"
+  },
+  {
+   "text": "The paper also adapts the S-partitioning model that is associated with that pebble game.",
+   "source": "P2"
+  },
+  {
+   "text": "The resulting lower bounds depend on both problem size and cache size.",
+   "source": "P3"
+  },
+  {
+   "text": "The paper states a list of its contributions.",
+   "source": "P1"
+  },
+  {
+   "text": "The analysis works by examining families of dependence chains that do not intersect one another and that are linearly independent.",
+   "source": "P3"
+  },
+  {
+   "text": "One contribution is making composition possible when analyzing lower bounds on data access.",
+   "source": "P2"
+  }
+ ],
+ "task": "test-01",
+ "paper": "W2070079053",
+ "kind": "contributions",
+ "unit_hash": "9b766ddf57f53faa",
+ "target_words": 100,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": [
+    "copies passage wording: develops an approach for asymptotic parametric analysis of"
+   ]
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "fact 0 has number 2 that is not in the passage"
+   ]
+  },
+  {
+   "attempt": 3,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

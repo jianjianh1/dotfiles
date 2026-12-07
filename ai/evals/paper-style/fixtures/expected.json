@@ -1,0 +1,23 @@
+{
+ "slop.md": {
+  "house": {
+   "em_dash": 1,
+   "stock_word": 5,
+   "not_x_but_y": 3,
+   "self_answered_question": 1,
+   "bold_lead_bullets": 2,
+   "recap": 1
+  },
+  "other": {
+   "ai_vocabulary": 2,
+   "hype_phrase": 3,
+   "novelty_padding": 1,
+   "participle_tail": 1,
+   "connective_chain": 1
+  }
+ },
+ "clean.md": {
+  "house": {},
+  "other": {}
+ }
+}

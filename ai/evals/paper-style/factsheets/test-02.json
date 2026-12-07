@@ -1,0 +1,87 @@
+{
+ "area": "Sparse matrix reordering and its performance evaluation on multi-core processors",
+ "placeholders": {
+  "SYS-A": "IOS"
+ },
+ "citations": {
+  "c1": "Reference [9]: a recent, extensive study evaluating reordering methods across multi-core systems",
+  "c2": "Reference [21]: a recent, extensive study evaluating reordering methods across multi-core systems; reports the geometric mean of attained GFLOPS and ranks METIS first",
+  "c3": "Reference [22]: prior work analyzing how reordering affects performance on a single core",
+  "c4": "Reference [3]: prior work arguing that reordering benefits go past single-core gains, examining inter-core communication and cache behavior, and highlighting RCM"
+ },
+ "facts": [
+  {
+   "text": "Those studies [c1, c2] found that reordering methods based on graphs and on hypergraphs typically deliver the best performance.",
+   "source": "P1"
+  },
+  {
+   "text": "The point about RCM improving data locality is consistent with the authors' own experimental observations.",
+   "source": "P2"
+  },
+  {
+   "text": "[c2] presents the geometric mean (geomean) of attained GFLOPS.",
+   "source": "P1"
+  },
+  {
+   "text": "The conclusion that METIS is best does not fully agree with the results the authors obtained using their SYS-A measurement approach.",
+   "source": "P1"
+  },
+  {
+   "text": "Recent, extensive studies [c1, c2] evaluated reordering methods across multi-core systems.",
+   "source": "P1"
+  },
+  {
+   "text": "The paper identifies a significant gap in earlier work.",
+   "source": "P1"
+  },
+  {
+   "text": "[c4] emphasizes that RCM can improve data locality.",
+   "source": "P2"
+  },
+  {
+   "text": "[c4] argues that the benefits of reordering go past those observed on single-core machines.",
+   "source": "P2"
+  },
+  {
+   "text": "The gap: measuring by simply repeating runs neither mimics nor captures how applications actually perform in practice.",
+   "source": "P1"
+  },
+  {
+   "text": "From that geomean, [c2] concludes that METIS is the top reordering overall.",
+   "source": "P1"
+  },
+  {
+   "text": "[c3] shows that, in a single-core setting, reordering has its strongest effect on performance for matrices small enough to reside in cache.",
+   "source": "P2"
+  },
+  {
+   "text": "[c4] supports this by analyzing decreased inter-core communication as well as cache effects.",
+   "source": "P2"
+  }
+ ],
+ "task": "test-02",
+ "paper": "W4415249916",
+ "kind": "related_opening",
+ "unit_hash": "fa1c5d479ced8c6f",
+ "target_words": 140,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": [
+    "unsupported facts: [2, 4]"
+   ]
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "copies passage wording: and hypergraph based methods are generally superior in"
+   ]
+  },
+  {
+   "attempt": 3,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}

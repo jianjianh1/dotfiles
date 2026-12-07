@@ -1,0 +1,98 @@
+{
+ "area": "Compilers and code generation for sparse tensor computations (sparse tensor networks/contractions)",
+ "placeholders": {
+  "SYS-A": "CoNST"
+ },
+ "citations": {},
+ "facts": [
+  {
+   "text": "Another factor is applying loop fusion to cut down on intermediate tensors.",
+   "source": "P1"
+  },
+  {
+   "text": "One factor is the mode order used in the layout of each sparse tensor.",
+   "source": "P1"
+  },
+  {
+   "text": "The solution is used to build the desired fused loop structure covering the full contraction tree.",
+   "source": "P1"
+  },
+  {
+   "text": "A tensor network is first converted into a binary contraction tree.",
+   "source": "P1"
+  },
+  {
+   "text": "Another factor is how contraction order, loop order, and mode order depend on one another.",
+   "source": "P1"
+  },
+  {
+   "text": "Contractions involving sparse tensors are frequently expressed as sparse tensor networks.",
+   "source": "P1"
+  },
+  {
+   "text": "Experiments show SYS-A delivers very large performance gains compared with leading existing sparse tensor compilers and libraries.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A is a new approach that handles all of these factors jointly within one unified formulation.",
+   "source": "P1"
+  },
+  {
+   "text": "Tensor networks appear frequently across many fields of data science and scientific computing.",
+   "source": "P1"
+  },
+  {
+   "text": "The resulting tree is executed as a series of separate contractions, one after another.",
+   "source": "P1"
+  },
+  {
+   "text": "The solution also fixes the mode layout of each tensor across the full contraction tree.",
+   "source": "P1"
+  },
+  {
+   "text": "Producing high-performance code for contraction trees requires addressing several key factors.",
+   "source": "P1"
+  },
+  {
+   "text": "The constraint system also targets intermediate tensors of lower order, obtained through fusion.",
+   "source": "P1"
+  },
+  {
+   "text": "Tensor contractions generalize matrix multiplication to higher orders.",
+   "source": "P1"
+  },
+  {
+   "text": "Executable code is then produced from the TACO IR.",
+   "source": "P1"
+  },
+  {
+   "text": "The resulting structure is lowered into the intermediate representation (IR) of the TACO compiler.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A expresses these decisions and their mutual dependencies as a constraint system.",
+   "source": "P1"
+  },
+  {
+   "text": "In some cases the performance gains reach orders of magnitude.",
+   "source": "P1"
+  },
+  {
+   "text": "SYS-A solves the constraints using the Z3 SMT solver.",
+   "source": "P1"
+  }
+ ],
+ "task": "test-10",
+ "paper": "W4401657015",
+ "kind": "abstract",
+ "unit_hash": "d575e08f66aaf5a5",
+ "target_words": 200,
+ "checks": [
+  {
+   "attempt": 1,
+   "problems": []
+  }
+ ],
+ "accepted_clean": true,
+ "validator": 2
+}
