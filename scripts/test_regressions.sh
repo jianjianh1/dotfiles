@@ -2484,6 +2484,201 @@ test_legacy_codex_loop_cleanup() (
     [ -L "$helper" ] && [ -L "$skill" ] || fail "cleanup removed user-owned Codex loop links"
 )
 
+# Fake ssh for the chpc tests. $FAKE/master-<host> stands for an open
+# connection and $FAKE/dead for one whose network has dropped.
+_chpc_fixture() {
+    export HOME="$1/home" FAKE="$1/fake"
+    mkdir -p "$HOME/.ssh" "$FAKE" "$1/bin"
+    : > "$HOME/.ssh/chpc.conf"
+    cat > "$1/bin/ssh" <<'FAKE_SSH'
+#!/bin/bash
+op="" host="" new=false
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -F|-o) shift ;;
+        -O) op="$2"; shift ;;
+        -fN) new=true ;;
+        *) host="$1"; shift; break ;;
+    esac
+    shift
+done
+master="$FAKE/master-$host"
+echo "op=$op new=$new host=$host" >> "$FAKE/log"
+case "$op" in
+    check) [ -e "$master" ]; exit ;;
+    exit) rm -f "$master" "$FAKE/dead"; exit ;;
+esac
+if [ "$new" = true ]; then
+    [ ! -e "$FAKE/deny" ] || exit 255
+    : > "$master"
+    exit 0
+fi
+[ -e "$master" ] || exit 255
+[ ! -e "$FAKE/dead" ] || exec sleep 60
+exec bash -c "$*"
+FAKE_SSH
+    chmod +x "$1/bin/ssh"
+    PATH="$1/bin:$PATH"
+    unset CHPC_HOST CHPC_SSH_CONF
+    export CHPC_WAIT_TIMEOUT=3 CHPC_PROBE_TIMEOUT=1
+}
+
+# Run under $CHPC_TEST_BASH so main() can also cover macOS Bash 3.2.
+_chpc() { "${CHPC_TEST_BASH:-bash}" "$DIR/scripts/chpc.sh" "$@" </dev/null; }
+
+# The same, with a pseudo-terminal as stdin.
+_chpc_pty() {
+    python3 -c 'import pty, sys; sys.exit(pty.spawn(sys.argv[1:]) >> 8)' \
+        "${CHPC_TEST_BASH:-bash}" "$DIR/scripts/chpc.sh" "$@" </dev/null
+}
+
+test_chpc_run_and_status() (
+    local tmp out status host
+    tmp="$(mktemp -d)"
+    trap 'rm -rf "$tmp"' EXIT
+    _chpc_fixture "$tmp"
+
+    _chpc run true 2>/dev/null; status=$?
+    [ "$status" -eq 3 ] || fail "chpc run exited $status without a connection"
+    grep -q 'op= ' "$FAKE/log" && fail "chpc run contacted the server without a connection"
+    _chpc status >/dev/null && fail "chpc status succeeded without a connection"
+    for host in redwood notchpeak3 'x;id' redwood.chpc.utah.edu; do
+        _chpc login "$host" 2>/dev/null; status=$?
+        [ "$status" -eq 2 ] || fail "chpc accepted host '$host'"
+    done
+
+    : > "$FAKE/master-notchpeak2.chpc.utah.edu"
+    _chpc status notchpeak2.chpc.utah.edu >/dev/null || fail "status missed the connection"
+    out="$(_chpc run "printf '%s|' \"a  b\" 'it'\\''s' \"\$HOME\"")" || fail "chpc run failed"
+    [ "$out" = "a  b|it's|$HOME|" ] || fail "chpc run changed quoting: $out"
+    mkdir -p "$HOME/.local/bin"
+    printf '#!/bin/sh\necho helper\n' > "$HOME/.local/bin/chpc-helper"
+    chmod +x "$HOME/.local/bin/chpc-helper"
+    [ "$(_chpc run chpc-helper)" = helper ] || fail "chpc run does not find ~/.local/bin"
+    _chpc run 'exit 7'; status=$?
+    [ "$status" -eq 7 ] || fail "chpc run returned $status instead of 7"
+
+    _chpc logout >/dev/null || fail "logout failed"
+    [ ! -e "$FAKE/master-notchpeak2.chpc.utah.edu" ] || fail "logout left the connection open"
+)
+
+test_chpc_login_and_wait() (
+    local tmp out status master
+    tmp="$(mktemp -d)"
+    trap 'rm -rf "$tmp"' EXIT
+    _chpc_fixture "$tmp"
+    master="$FAKE/master-notchpeak2.chpc.utah.edu"
+
+    # Without a terminal, login says where to run it and starts nothing.
+    out="$(TMUX=fixture _chpc login 2>&1)"; status=$?
+    [ "$status" -eq 3 ] || fail "login without a terminal exited $status"
+    case "$out" in
+        *"$(hostname)"*"chpc login notchpeak2"*) ;;
+        *) fail "login did not say what to run: $out" ;;
+    esac
+
+    _chpc wait >/dev/null 2>&1; status=$?
+    [ "$status" -eq 3 ] || fail "wait exited $status at its time limit"
+    grep -qv '^op=check ' "$FAKE/log" && fail "login or wait contacted the server"
+
+    (sleep 1; : > "$master") &
+    _chpc wait notchpeak2.chpc.utah.edu >/dev/null 2>&1 || fail "wait missed a new connection"
+    wait
+    _chpc login >/dev/null || fail "login without a terminal ignored a working connection"
+
+    : > "$FAKE/dead"
+    _chpc wait >/dev/null 2>&1; status=$?
+    [ "$status" -eq 3 ] || fail "wait accepted a dead connection"
+
+    # With a terminal, login replaces the dead connection.
+    command -v python3 >/dev/null 2>&1 || { echo "SKIP: login terminal test (python3 not found)"; return 0; }
+    _chpc_pty login >/dev/null 2>&1 || fail "login in a terminal failed"
+    grep -q '^op=exit ' "$FAKE/log" || fail "dead connection was not closed first"
+    grep -q 'new=true' "$FAKE/log" || fail "login did not authenticate"
+    _chpc status notchpeak2 >/dev/null || fail "login left no connection"
+
+    _chpc logout >/dev/null
+    : > "$FAKE/deny"
+    _chpc_pty login >/dev/null 2>&1; status=$?
+    [ "$status" -eq 3 ] || fail "rejected login exited $status"
+)
+
+test_chpc_system_bash() {
+    [ -x /bin/bash ] || return 0
+    /bin/bash -n "$DIR/scripts/chpc.sh" || return 1
+    CHPC_TEST_BASH=/bin/bash test_chpc_run_and_status &&
+        CHPC_TEST_BASH=/bin/bash test_chpc_login_and_wait
+}
+
+test_chpc_connect_install_lifecycle() (
+    local tmp config original mode a b
+    tmp="$(mktemp -d)"
+    trap 'rm -rf "$tmp"' EXIT
+    export HOME="$tmp/home"
+    unset CHPC CHPC_USER
+    HOSTNAME=laptop.example
+    mkdir -p "$HOME/.dotfiles-generated" "$HOME/.ssh"
+    config="$HOME/.ssh/config"
+    original="$(printf 'Host *\n  ControlMaster auto\n  ControlPath ~/.ssh/sockets/%%C')"
+    printf '%s\n' "$original" > "$config"
+    chmod 600 "$config"
+    INSTALL_MANIFEST="$HOME/.dotfiles-generated/install-manifest.txt"
+    # shellcheck source=install.sh
+    . "$DIR/install.sh"
+
+    CHPC=1 install_chpc_connect >/dev/null || fail "CHPC skip failed"
+    [ ! -e "$HOME/.ssh/chpc.conf" ] || fail "chpc was installed on CHPC"
+
+    echo 'Host mine' > "$HOME/.ssh/chpc.conf"
+    CHPC_USER=u0000001 install_chpc_connect >/dev/null || fail "install_chpc_connect failed"
+    install_chpc_connect >/dev/null || fail "second install failed"
+    [ "$(head -1 "$config")" = "$CHPC_SSH_INCLUDE" ] || fail "Include is not on the first line"
+    [ "$(grep -cF "$CHPC_SSH_INCLUDE" "$config")" -eq 1 ] || fail "Include was added twice"
+    [ "$(tail -n +2 "$config")" = "$original" ] || fail "install changed the rest of the config"
+    for a in "$config" "$HOME/.ssh/chpc.conf"; do
+        mode="$(ls -l "$a" | cut -c1-10)"
+        [ "$mode" = "-rw-------" ] || fail "$a has mode $mode"
+    done
+    [ -L "$HOME/.local/bin/chpc" ] || fail "chpc was not linked"
+
+    # ssh finds ~ through the password database, so name the include directly.
+    if command -v ssh >/dev/null 2>&1; then
+        { echo "Include $HOME/.ssh/chpc.conf"; printf '%s\n' "$original"; } > "$tmp/config"
+        a="$(ssh -G -F "$tmp/config" notchpeak2 </dev/null 2>/dev/null)"
+        b="$(ssh -G -F "$tmp/config" notchpeak2.chpc.utah.edu </dev/null 2>/dev/null)"
+        printf '%s\n' "$a" | grep -qx 'user u0000001' || fail "reinstall lost CHPC_USER"
+        printf '%s\n' "$a" | grep -q '^controlpath .*/chpc-' || fail "Host * overrode the CHPC socket"
+        [ "$(printf '%s\n' "$a" | grep '^controlpath')" = "$(printf '%s\n' "$b" | grep '^controlpath')" ] ||
+            fail "short and full names use different sockets"
+        for a in github.com redwood.chpc.utah.edu; do
+            ssh -G -F "$tmp/config" "$a" </dev/null 2>/dev/null | grep -q '^controlpath .*/chpc-' &&
+                fail "$a uses the CHPC settings"
+        done
+    fi
+
+    # The sockets directory stays only while the config refers to it.
+    unwire_ssh_config_legacy >/dev/null
+    [ -d "$HOME/.ssh/sockets" ] || fail "referenced sockets directory was not created"
+    unwire_ssh_config_legacy >/dev/null
+    [ -d "$HOME/.ssh/sockets" ] || fail "referenced sockets directory was removed"
+
+    # A separate shell, because install.sh makes DIR read-only.
+    bash -c '. "$1/uninstall.sh" && remove_chpc_connect' _ "$DIR" >/dev/null 2>&1
+    [ "$(cat "$config")" = "$original" ] || fail "uninstall did not restore the config"
+    [ "$(cat "$HOME/.ssh/chpc.conf")" = "Host mine" ] || fail "uninstall did not restore chpc.conf"
+    [ ! -L "$HOME/.local/bin/chpc" ] || fail "uninstall left the chpc link"
+
+    printf 'Host example\n' > "$config"
+    unwire_ssh_config_legacy >/dev/null
+    [ ! -d "$HOME/.ssh/sockets" ] || fail "unused sockets directory was kept"
+
+    mv "$config" "$tmp/real-config"
+    ln -s "$tmp/real-config" "$config"
+    a="$(install_chpc_connect)" || fail "install failed with a symlinked config"
+    case "$a" in *"$CHPC_SSH_INCLUDE"*) ;; *) fail "symlinked config got no instructions" ;; esac
+    [ "$(cat "$tmp/real-config")" = "Host example" ] || fail "symlinked config was changed"
+)
+
 run_test() {
     local name="$1"
 
@@ -2529,6 +2724,10 @@ main() {
     run_test test_theme_function
     run_test test_theme_function_auto_busts_cache_on_modern_tmux
     run_test test_theme_function_auto_refuses_on_legacy_tmux
+    run_test test_chpc_run_and_status
+    run_test test_chpc_login_and_wait
+    run_test test_chpc_system_bash
+    run_test test_chpc_connect_install_lifecycle
     run_test test_chpc_allocs_self_test
     run_test test_chpc_allocs_python36_compatible
     run_test test_paper_style_harness_selftest

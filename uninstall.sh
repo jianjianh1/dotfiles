@@ -274,6 +274,28 @@ remove_tools() {
     fi
 }
 
+# Close shared CHPC logins before removing the config that names their sockets.
+remove_chpc_connect() {
+    local conf="$HOME/.ssh/chpc.conf" config="$HOME/.ssh/config"
+    echo "Removing CHPC connection setup..."
+    if [ -f "$conf" ]; then
+        bash "$DIR/scripts/chpc.sh" logout --all || true
+    fi
+    if grep -qxF "$CHPC_SSH_INCLUDE" "$config" 2>/dev/null; then
+        if [ -L "$config" ]; then
+            echo "  ~/.ssh/config is a symlink; remove this line yourself: $CHPC_SSH_INCLUDE"
+        else
+            clean_line_from_file "$config" "^${CHPC_SSH_INCLUDE//./\\.}\$"
+            [ -s "$config" ] || rm -f "$config"
+        fi
+    fi
+    if manifest_contains_path "$conf"; then
+        remove_tracked_path "$conf"
+        restore_backup "$conf"
+    fi
+    remove_bin chpc
+}
+
 remove_claude() {
     echo "Removing Claude Code..."
     if command -v claude >/dev/null 2>&1 && claude mcp --help >/dev/null 2>&1; then
@@ -381,6 +403,8 @@ main() {
     confirm "Remove Node.js?" && remove_node
     echo ""
     confirm "Remove CLI tools from ~/.local/bin?" && remove_tools
+    echo ""
+    confirm "Close CHPC connections and remove the chpc command?" && remove_chpc_connect
     echo ""
     confirm "Clean up empty directories?" && remove_dirs
     echo ""

@@ -66,8 +66,8 @@ Restores `.bak` backups of any files that were replaced.
 ### Validation
 
 ```bash
-bash -n install.sh deploy.sh uninstall.sh ai/claude_statusline.sh scripts/install_claude_plugins.sh scripts/install_claude_skills.sh scripts/sync_agent_skills.sh lib/common.sh .githooks/pre-commit scripts/test_regressions.sh shell/bashrc_exports shell/bashrc_aliases
-shellcheck --severity=warning --exclude=SC1091 install.sh deploy.sh uninstall.sh ai/claude_statusline.sh scripts/install_claude_plugins.sh scripts/install_claude_skills.sh scripts/sync_agent_skills.sh lib/common.sh .githooks/pre-commit scripts/test_regressions.sh shell/bashrc_exports shell/bashrc_aliases
+bash -n install.sh deploy.sh uninstall.sh ai/claude_statusline.sh scripts/install_claude_plugins.sh scripts/install_claude_skills.sh scripts/sync_agent_skills.sh scripts/chpc.sh lib/common.sh .githooks/pre-commit scripts/test_regressions.sh shell/bashrc_exports shell/bashrc_aliases
+shellcheck --severity=warning --exclude=SC1091 install.sh deploy.sh uninstall.sh ai/claude_statusline.sh scripts/install_claude_plugins.sh scripts/install_claude_skills.sh scripts/sync_agent_skills.sh scripts/chpc.sh lib/common.sh .githooks/pre-commit scripts/test_regressions.sh shell/bashrc_exports shell/bashrc_aliases
 node --check scripts/codex-mcp-bridge.mjs
 bash scripts/test_regressions.sh
 HOME="$(mktemp -d)" ./install.sh --dry-run
@@ -104,6 +104,8 @@ HOME="$(mktemp -d)" ./install.sh --dry-run
 | `scripts/detect-theme.sh` | `~/.local/bin/detect-theme` | symlink |
 | `scripts/codex-mcp-bridge.mjs` | `~/.local/bin/codex-mcp-bridge` | symlink |
 | `scripts/chpc-allocs.py` | `~/.local/bin/chpc-allocs` | symlink |
+| `scripts/chpc.sh` | `~/.local/bin/chpc` | symlink (hosts outside CHPC) |
+| _rendered_ `ssh/chpc.conf` | `~/.ssh/chpc.conf` | copy, included from `~/.ssh/config` (hosts outside CHPC) |
 
 Claude and Codex share optional specialist skills and required cross-review.
 Both must unslop text written for people: a short checklist applies to all of
@@ -163,8 +165,11 @@ All tools install to `~/.local/bin/`. Installed via GitHub releases (no root req
 │   ├── sync_agent_skills.sh        # Mirror skills between Claude Code and Codex
 │   ├── codex-mcp-bridge.mjs        # Current Codex CLI → stdio MCP bridge for Claude
 │   ├── detect-theme.sh             # Terminal background detector
+│   ├── chpc.sh                     # `chpc`: one shared CHPC login (password + Duo)
 │   ├── chpc-allocs.py              # CHPC SLURM allocations CLI
 │   └── test_regressions.sh         # Regression test suite
+├── ssh/
+│   └── chpc.conf               # SSH settings for CHPC hosts
 ├── shell/
 │   ├── bashrc_exports          # bash environment, prompt, history
 │   ├── bashrc_aliases          # bash aliases (git, nav, safety, modern tools)
@@ -204,6 +209,7 @@ All tools install to `~/.local/bin/`. Installed via GitHub releases (no root req
     ├── misc-configs.md
     ├── ai-tools.md
     ├── ai-skills.md
+    ├── chpc-connect.md
     └── chpc-allocs.md
 ```
 
@@ -263,4 +269,5 @@ Comprehensive lookup tables for every keybinding, alias, option, and setting:
 | [docs/ai-tools.md](docs/ai-tools.md) | Claude Code settings, Codex config, MCP servers |
 | [docs/google-drive.md](docs/google-drive.md) | rclone installation, Google Drive OAuth, deploy behavior |
 | [docs/ai-skills.md](docs/ai-skills.md) | Claude Code skills under `ai/skills/` (HPC, CUDA, MPI, LaTeX, paper review, …), upstream skills (paper writing, deslop, academic-humanizer), Claude and Codex skill sync |
+| [docs/chpc-connect.md](docs/chpc-connect.md) | `chpc`: log in to CHPC once, then share the connection with ssh, scp, and agents |
 | [docs/chpc-allocs.md](docs/chpc-allocs.md) | `chpc-allocs` SLURM allocations & wait predictions |

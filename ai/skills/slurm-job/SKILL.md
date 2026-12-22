@@ -42,6 +42,8 @@ the output path is invalid.
 
 ## Picking a partition (CHPC examples)
 
+From a machine outside CHPC, connect first with [[chpc-connect]].
+
 On CHPC, run `mychpc batch` before choosing: its current account, partition,
 and QoS combinations are personalized. Use `chpc-allocs --quick` for the full
 inventory and `chpc-allocs --show-all REQUEST` to assess job compatibility.

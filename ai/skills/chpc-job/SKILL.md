@@ -6,9 +6,10 @@ description: Optional guidance for finding CHPC allocations, loading modules, an
 # Running a job on CHPC, end to end
 
 Apply when the user wants to *get something running* on a CHPC cluster, not just
-patch one directive. Walk these four steps in order — each feeds the next.
+patch one directive. Walk these steps in order; each feeds the next.
 
 ```
+[ ] 0. get a connection             (only when off CHPC: see chpc-connect)
 [ ] 1. inventory, then choose a runnable allocation (mychpc batch → chpc-allocs)
 [ ] 2. choose the right modules     (module spider → load, compiler before MPI)
 [ ] 3. write the sbatch script      (seed it with the triple from step 1)
@@ -16,6 +17,16 @@ patch one directive. Walk these four steps in order — each feeds the next.
 ```
 
 Copy that checklist into your reply and tick items off as you go.
+
+## 0. Get a connection
+
+If `hostname -f` ends in `chpc.utah.edu`, go to step 1. Otherwise follow
+[[chpc-connect]] to log in, then wrap each command below in `chpc run`:
+
+```bash
+chpc run 'mychpc batch'
+chpc run 'cd ~/proj && mkdir -p logs && sbatch run.slurm'
+```
 
 ## 1. Find a runnable allocation
 
@@ -116,6 +127,7 @@ These live in the always-loaded `~/CLAUDE.md`; don't violate them:
 
 ## See also
 
+- [[chpc-connect]] for logging in from another machine and copying files
 - [[slurm-job]] — generic SLURM directive catalog, failure modes, job arrays
 - [[gpu-profile]] once the GPU job runs and you want nsys/ncu data
 - [[mpi-openmp]] for multi-node MPI rank/thread sizing

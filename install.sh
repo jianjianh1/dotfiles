@@ -1994,6 +1994,83 @@ install_detect_theme() {
     manifest_add_path "$HOME/.local/bin/detect-theme"
 }
 
+# Render ssh/chpc.conf to ~/.ssh/chpc.conf. This is a private copy because ssh
+# rejects an included file that is group-writable, which a clone can be.
+# User: CHPC_USER, else the name already rendered, else the one in chpc/CLAUDE.md.
+render_chpc_ssh_config() {
+    local dst="$HOME/.ssh/chpc.conf" user="${CHPC_USER:-}" tmp
+    if [ -z "$user" ] && [ -f "$dst" ]; then
+        user="$(awk '$1 == "User" { print $2; exit }' "$dst")"
+    fi
+    if [ -z "$user" ]; then
+        user="$(sed -n 's/^- \*\*User:\*\* *//p' "$DIR/chpc/CLAUDE.md" | head -1)"
+    fi
+    case "$user" in
+        ''|*[!A-Za-z0-9._-]*) echo "  Invalid CHPC user '$user'"; return 1 ;;
+    esac
+    # Keep a file of the same name that this step did not write.
+    if [ -L "$dst" ] || { [ -e "$dst" ] && ! grep -q '^# CHPC SSH settings\. install\.sh' "$dst"; }; then
+        if [ -e "$dst.bak" ] || [ -L "$dst.bak" ]; then
+            echo "  $dst and $dst.bak already exist; move one of them and rerun"
+            return 1
+        fi
+        mv "$dst" "$dst.bak" || return 1
+        echo "  Backed up $dst to $dst.bak"
+    fi
+    tmp="$(mktemp "$HOME/.ssh/chpc.conf.XXXXXX")" || return 1
+    if ! sed "s/@CHPC_USER@/$user/" "$DIR/ssh/chpc.conf" > "$tmp" ||
+       ! chmod 600 "$tmp" || ! mv -f "$tmp" "$dst"; then
+        rm -f "$tmp"
+        return 1
+    fi
+    echo "  Wrote $dst (user $user)"
+}
+
+# ssh keeps the first value it finds, so the Include has to come before any
+# `Host *` block in the user's config.
+include_chpc_ssh_config() {
+    local config="$HOME/.ssh/config" line="$CHPC_SSH_INCLUDE" tmp
+    if [ -L "$config" ]; then
+        echo "  ~/.ssh/config is a symlink, so it was not changed."
+        echo "  To share CHPC connections with ssh and scp, put this on its first line:"
+        echo "      $line"
+        return 0
+    fi
+    [ "$(head -1 "$config" 2>/dev/null)" = "$line" ] && return 0
+    if [ -f "$config" ]; then
+        if [ ! -e "$config.pre-chpc.bak" ]; then
+            cp -p "$config" "$config.pre-chpc.bak" || return 1
+        fi
+    else
+        (umask 077 && : > "$config") || return 1
+    fi
+    tmp="$(mktemp "$HOME/.ssh/config.XXXXXX")" || return 1
+    # Writing back into the same file keeps its mode.
+    if ! { printf '%s\n' "$line"; awk -v line="$line" '$0 != line' "$config"; } > "$tmp" ||
+       ! cat "$tmp" > "$config"; then
+        rm -f "$tmp"
+        return 1
+    fi
+    rm -f "$tmp"
+    echo "  Added '$line' to ~/.ssh/config"
+}
+
+# chpc: shared CHPC login for hosts outside CHPC (docs/chpc-connect.md).
+install_chpc_connect() {
+    if is_chpc; then
+        echo "  Skipping chpc (already on CHPC)"
+        return 0
+    fi
+    [ -d "$HOME/.ssh" ] || mkdir -m 700 "$HOME/.ssh" || return 1
+    render_chpc_ssh_config || return 1
+    manifest_add_path "$HOME/.ssh/chpc.conf"
+    include_chpc_ssh_config || return 1
+    chmod +x "$DIR/scripts/chpc.sh" 2>/dev/null || true
+    mkdir -p "$HOME/.local/bin" || return 1
+    backup_and_link "$DIR/scripts/chpc.sh" "$HOME/.local/bin/chpc" || return 1
+    manifest_add_path "$HOME/.local/bin/chpc"
+}
+
 # Current Codex releases no longer ship the deprecated `codex mcp-server`
 # subcommand. Install the repo-owned stdio adapter at a stable path so Claude
 # can delegate to `codex exec` without depending on the clone location.
@@ -2091,9 +2168,10 @@ unwire_codex_loop_legacy() {
 }
 
 # One-shot migration: older installs appended `Include $DIR/ssh/sshconfig`
-# to ~/.ssh/config and created ~/.ssh/sockets for ControlMaster. Both are
-# gone now — strip the Include line and rmdir the (empty) sockets dir so
-# upgrading hosts end up clean. Idempotent: no-ops once the line is gone.
+# to ~/.ssh/config and created ~/.ssh/sockets for ControlMaster. The repo no
+# longer manages either one, so strip the Include line and rmdir the (empty)
+# sockets dir. A user config may still keep sockets there; ssh fails for every
+# matching host when the directory is missing, so create it in that case. Idempotent: no-ops once the line is gone.
 # Safe to delete entirely after enough time has passed for all hosts to
 # have run install.sh at least once post-removal.
 unwire_ssh_config_legacy() {
@@ -2101,7 +2179,11 @@ unwire_ssh_config_legacy() {
     if [ -f "$config" ] && [ ! -L "$config" ]; then
         clean_line_from_file "$config" "^Include $DIR/ssh/sshconfig\$"
     fi
-    remove_dir_if_empty "$HOME/.ssh/sockets"
+    if grep -qiE '^[[:space:]]*ControlPath[[:space:]=]+"?[^#]*\.ssh/sockets/' "$config" 2>/dev/null; then
+        [ -d "$HOME/.ssh/sockets" ] || mkdir -m 700 "$HOME/.ssh/sockets"
+    else
+        remove_dir_if_empty "$HOME/.ssh/sockets"
+    fi
 }
 
 link_core_configs() {
@@ -2395,6 +2477,7 @@ setup_main() {
     run_step "codex"        install_codex
     run_step "codex MCP bridge" install_codex_mcp_bridge
     run_step "chpc-allocs"  install_chpc_allocs
+    run_step "chpc connection" install_chpc_connect
     run_step "detect-theme" install_detect_theme
 
     run_step "compat configs" render_compat_configs

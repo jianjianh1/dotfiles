@@ -434,6 +434,10 @@ restore_backup() {
     fi
 }
 
+# First line of ~/.ssh/config, written by install.sh and removed by uninstall.sh.
+# shellcheck disable=SC2034,SC2088  # used by sourcing scripts; ssh expands ~
+CHPC_SSH_INCLUDE="Include ~/.ssh/chpc.conf"
+
 # Single source of truth for the upstream-skill clone cache. Consumed by
 # scripts/install_claude_skills.sh (writer) and uninstall.sh (cleaner).
 # shellcheck disable=SC2034  # used by sourcing scripts
