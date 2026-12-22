@@ -263,9 +263,10 @@ remove_git_hooks_config() {
 
 remove_tools() {
     echo "Removing CLI tools..."
-    for bin in gh glow fzf rg fd bat delta zoxide lazygit btop jq rclone uv uvx starship atuin chpc-allocs detect-theme codex-mcp-bridge peer-review-hook codex-loop; do
+    for bin in gh glow fzf rg fd bat delta zoxide lazygit btop jq rclone uv uvx yt-dlp starship atuin chpc-allocs detect-theme codex-mcp-bridge peer-review-hook codex-loop; do
         remove_bin "$bin"
     done
+    remove_tracked_path "$HOME/.local/share/uv/tools/yt-dlp"
     if [ -e "$HOME/.local/state/dotfiles-peer-review" ]; then
         rm -r "$HOME/.local/state/dotfiles-peer-review"
     fi

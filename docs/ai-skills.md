@@ -65,6 +65,42 @@ compute limit, it finishes the source review and experiment design, then asks
 for one before launching jobs. A session must stay active or be resumed to
 continue work; the run record supports that handoff.
 
+### Learning videos
+
+| Skill | Triggers on |
+|---|---|
+| [`video-search`](../ai/skills/video-search/SKILL.md) | Finding and comparing videos, lectures, or courses on YouTube and Bilibili for learning a topic |
+
+Ask `/video-search CUDA 入门, I know C++, about 5 hours` in Claude Code, or use
+`$video-search` in Codex. English and Chinese videos get equal consideration.
+
+The agent searches both sites, reads the captions of about eight candidates, and
+rates each one on clear explanation, depth and rigor, and worked examples. It
+ranks on those ratings and cites timestamps for them. Views, likes, favorites,
+and coins only help choose what to read and break ties. Captions leave out slides
+and on-screen code, so the ratings do not cover visuals. Reading eight videos can
+take 80,000 tokens or more.
+
+The skill's `scripts/video_search.py` prints JSON and needs no API key. YouTube
+requests go through `yt-dlp`, which `install.sh` installs with `uv`. Bilibili
+requests use the site's unofficial web API, which can change or start refusing
+them. Either site may block data-center addresses such as CHPC or CloudLab.
+
+Bilibili usually shows captions only to logged-in users. To let the script use
+your login, sign in to bilibili.com in a browser on the same machine and name the
+browser in `~/.config/video-search/config.json`:
+
+```json
+{"bili_browser": "brave"}
+```
+
+Bilibili caption requests from that machine then run as your account. Search,
+statistics, and comments stay anonymous, and the script does not save or print
+the cookies. macOS may ask for permission to read the browser's keychain entry.
+Remove `bili_browser` from the file to turn this off, or pass `--anonymous` for
+one request. `install.sh` does not create the file, and without it the script
+reports `login required` for those captions.
+
 ### Ideas and decisions
 
 | Skill | Triggers on |

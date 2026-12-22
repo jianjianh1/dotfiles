@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal dotfiles + multi-host bootstrap. Two entry points:
 
-- **`install.sh`** — run locally to symlink configs into `$HOME` and install CLI tools (glow, nvim, node, uv, Claude Code, Codex, VS Code `code` tunnel CLI, etc.). The shell aliases also define a `vscode-tunnel` helper — see `shell/bashrc_aliases`.
+- **`install.sh`**: run locally to symlink configs into `$HOME` and install CLI tools (glow, nvim, node, uv, yt-dlp, Claude Code, Codex, VS Code `code` tunnel CLI, etc.). The shell aliases also define a `vscode-tunnel` helper (see `shell/bashrc_aliases`).
 - **`deploy.sh`** — run locally to bootstrap a remote server over SSH (authorize SSH key, copy `gh`/Claude/Codex auth, clone this repo on the remote, then invoke `install.sh` there).
 
 Shared helpers (`run_step`, `retry`, `backup_and_link`, `backup_and_copy`) live in `lib/common.sh` and are sourced by both entry points plus `scripts/install_claude_plugins.sh`, `scripts/install_claude_skills.sh`, and `scripts/sync_agent_skills.sh`.

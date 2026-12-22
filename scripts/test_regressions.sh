@@ -1403,6 +1403,70 @@ test_chpc_allocs_python36_compatible() (
         fail "chpc-allocs.py --self-test failed under python3.6"
 )
 
+test_video_search_script() (
+    if ! command -v uv >/dev/null 2>&1; then
+        printf 'SKIP: test_video_search_script (uv not found)\n'
+        return 0
+    fi
+    local output
+    output="$(uv run --no-project --quiet --python '>=3.11' python -I -B \
+        "$DIR/scripts/test_video_search.py" 2>&1)" ||
+        fail "video_search.py offline tests failed: $output"
+)
+
+test_yt_dlp_install_lifecycle() (
+    local tmp tool_dir bin release
+    tmp="$(mktemp -d)"
+    trap 'rm -rf "$tmp"' EXIT
+    export HOME="$tmp/home"
+    export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    mkdir -p "$HOME/.local/bin" "$HOME/.dotfiles-generated"
+    tool_dir="$HOME/.local/share/uv/tools/yt-dlp"
+    bin="$HOME/.local/bin/yt-dlp"
+
+    # shellcheck source=install.sh
+    . "$DIR/install.sh"
+    # shellcheck disable=SC2034 # consumed by update_guard
+    FORCE=false NO_UPDATE=false
+    gh_latest() { echo "$release"; }
+    retry() { "$@"; }
+    uv() {
+        printf '%s|%s|%s\n' "$UV_TOOL_DIR" "$UV_TOOL_BIN_DIR" "$*" >> "$tmp/calls"
+        [ ! -e "$tmp/uv-fails" ] || return 1
+        mkdir -p "$tool_dir/bin"
+        printf '#!/bin/sh\necho %s\n' "$release" > "$tool_dir/bin/yt-dlp"
+        chmod +x "$tool_dir/bin/yt-dlp"
+        ln -sf "$tool_dir/bin/yt-dlp" "$bin"
+    }
+
+    release=2026.10.21
+    install_yt_dlp >/dev/null || fail "first yt-dlp install failed"
+    grep -qF "$HOME/.local/share/uv/tools|$HOME/.local/bin|tool install" "$tmp/calls" ||
+        fail "yt-dlp was not installed under ~/.local"
+    install_yt_dlp >/dev/null || fail "second yt-dlp install failed"
+    [ "$(wc -l < "$tmp/calls")" -eq 1 ] || fail "a current yt-dlp was reinstalled"
+    release=2026.12.12
+    install_yt_dlp >/dev/null || fail "yt-dlp update failed"
+    [ "$(yt-dlp --version)" = "$release" ] || fail "yt-dlp was not updated"
+    manifest_contains_path "$bin" || fail "yt-dlp command was not recorded"
+    manifest_contains_path "$tool_dir" || fail "yt-dlp tool directory was not recorded"
+
+    bash -c '. "$1/uninstall.sh" && remove_tools' _ "$DIR" >/dev/null 2>&1
+    [ ! -L "$bin" ] || fail "uninstall left the yt-dlp command"
+    [ ! -e "$tool_dir" ] || fail "uninstall left the yt-dlp tool directory"
+
+    # A copy that uv does not own stays out of the manifest.
+    : > "$INSTALL_MANIFEST"
+    printf '#!/bin/sh\necho %s\n' "$release" > "$bin"
+    chmod +x "$bin"
+    install_yt_dlp >/dev/null || fail "existing yt-dlp was rejected"
+    ! manifest_contains_path "$bin" || fail "a foreign yt-dlp was recorded"
+
+    : > "$tmp/uv-fails"
+    release=2027.01.01
+    ! install_yt_dlp >/dev/null 2>&1 || fail "a failed yt-dlp install was not reported"
+)
+
 # Each ai/skills/<name>/SKILL.md must have YAML frontmatter starting on
 # line 1, contain a `name:` field matching the directory, and a non-empty
 # `description:`. Catches typos and missing fields that would break skill
@@ -2731,6 +2795,8 @@ main() {
     run_test test_chpc_allocs_self_test
     run_test test_chpc_allocs_python36_compatible
     run_test test_paper_style_harness_selftest
+    run_test test_video_search_script
+    run_test test_yt_dlp_install_lifecycle
     run_test test_skill_files_have_valid_frontmatter
     run_test test_install_claude_skills_dry_run
     run_test test_sync_agent_skills_dry_run

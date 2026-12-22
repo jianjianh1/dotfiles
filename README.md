@@ -139,6 +139,7 @@ Both `shell/bashrc_exports` and `shell/bashrc_aliases` are sourced from `~/.bash
 | `btop` | System monitor |
 | `jq` | JSON processor |
 | `rclone` | Google Drive file transfer (`gdrive:` remote) |
+| `yt-dlp` | YouTube metadata and captions, and logged-in Bilibili captions, for the `video-search` skill |
 | `starship` | Cross-shell prompt |
 | `atuin` | Shell history sync and search |
 | `claude` | Claude Code CLI |

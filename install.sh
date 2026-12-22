@@ -1966,6 +1966,38 @@ install_plugins() {
     "$DIR/scripts/install_claude_plugins.sh"
 }
 
+# yt-dlp backs the video-search skill. The `default` extra carries the solver
+# for YouTube's JavaScript challenges, which runs on the Node installed above.
+install_yt_dlp() {
+    local tool_dir="$HOME/.local/share/uv/tools/yt-dlp" bin="$HOME/.local/bin/yt-dlp"
+    local latest target expected
+    local args=(tool install --upgrade --python '>=3.11')
+
+    latest="$(gh_latest yt-dlp/yt-dlp)" || latest=""
+    if ! update_guard yt-dlp yt-dlp "$latest"; then
+        if ! command -v uv &>/dev/null; then
+            echo "  uv not found; it must be installed first (run_step uv)."
+            return 1
+        fi
+        echo "Installing yt-dlp..."
+        $FORCE && args+=(--reinstall)
+        if ! UV_TOOL_DIR="$(dirname "$tool_dir")" UV_TOOL_BIN_DIR="$(dirname "$bin")" \
+            retry uv "${args[@]}" 'yt-dlp[default]'; then
+            echo "  Warning: failed to install yt-dlp"
+            return 1
+        fi
+        hash -r
+    fi
+
+    # Track only the copy uv owns, so uninstall.sh leaves any other one alone.
+    target="$(portable_realpath "$bin" 2>/dev/null || true)"
+    expected="$(portable_realpath "$tool_dir/bin/yt-dlp" 2>/dev/null || true)"
+    if [ -n "$target" ] && [ "$target" = "$expected" ]; then
+        manifest_add_path "$bin"
+        manifest_add_path "$tool_dir"
+    fi
+}
+
 install_chpc_allocs() {
     if ! is_chpc; then
         echo "  Skipping chpc-allocs (not on CHPC)"
@@ -2467,6 +2499,7 @@ setup_main() {
     run_step "gum"          install_gum
     run_step "node"         install_node
     run_step "uv"           install_uv
+    run_step "yt-dlp"       install_yt_dlp
     run_step "code (tunnel CLI)"   install_code_cli
     install_gh_tools
     run_step "tree-sitter"  install_tree_sitter
