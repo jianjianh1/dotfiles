@@ -136,7 +136,7 @@ segments disappear in narrow terminals, and `NO_COLOR` is honored.
 
 | Setting | Value | Purpose |
 |---------|-------|---------|
-| `autoUpdatesChannel` | `stable` | Auto-update channel |
+| `autoUpdatesChannel` | `latest` | Auto-update channel |
 | `cleanupPeriodDays` | `30` | Clean old data after 30 days |
 
 `autoUpdatesChannel` is Claude Code's own in-app updater. Independently, re-running

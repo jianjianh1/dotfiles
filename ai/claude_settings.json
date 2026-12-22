@@ -59,7 +59,7 @@
   "spinnerTipsEnabled": true,
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
-  "autoUpdatesChannel": "stable",
+  "autoUpdatesChannel": "latest",
   "skipDangerousModePermissionPrompt": true,
   "autoConnectIde": true,
   "theme": "auto",
